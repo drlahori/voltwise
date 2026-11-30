@@ -1,7 +1,7 @@
 {
   "0": "BatteryMonitor",
-  "1": "MenuIconStyle",
-  "2": "BatteryCheck.swift",
+  "1": "BatteryCheck.swift",
+  "2": "Updater",
   "3": "View",
   "4": "BatterySnapshot",
   "5": "View",
@@ -9,8 +9,10 @@
   "7": "Voltwise",
   "8": "Voltwise",
   "9": "Start a Voltwise session",
-  "10": "build-app.sh",
+  "10": "build-app.sh script",
   "11": ".claude/CLAUDE.md",
   "12": "Package.swift",
-  "13": "Prefs"
+  "13": "Prefs",
+  "14": "AppUsageMonitor",
+  "15": "Verdict"
 }

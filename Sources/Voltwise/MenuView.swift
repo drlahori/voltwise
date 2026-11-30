@@ -5,13 +5,19 @@ import SwiftUI
 /// The panel that drops down when you click the menu bar icon.
 struct MenuView: View {
     @EnvironmentObject var monitor: BatteryMonitor
+    @ObservedObject private var updater = Updater.shared
+    @ObservedObject private var lowPower = LowPowerMode.shared
+    @ObservedObject private var usage = AppUsageMonitor.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
+            updateBanner
             if let s = monitor.current {
                 header(s)
                 statsGrid(s)
+                lowPowerRow
                 levelChart
+                topApps
                 recentSessions
             } else {
                 Text("No battery found").font(.headline)
@@ -93,6 +99,68 @@ struct MenuView: View {
         VStack(alignment: .leading, spacing: 1) {
             Text(title).font(.caption).foregroundStyle(.secondary)
             Text(value).font(.callout.weight(.medium)).monospacedDigit()
+        }
+    }
+
+    // MARK: Update banner
+
+    @ViewBuilder private var updateBanner: some View {
+        switch updater.state {
+        case .available:
+            HStack {
+                Image(systemName: "arrow.down.circle.fill").foregroundStyle(Color.accentColor)
+                Text("A new version is ready").font(.callout)
+                Spacer()
+                Button("Update") { updater.update() }.controlSize(.small)
+            }
+            .padding(10)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Color.accentColor.opacity(0.12)))
+        case .updating:
+            HStack(spacing: 8) {
+                ProgressView().controlSize(.small)
+                Text("Updating… Voltwise will close and reopen in about a minute.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        case .failed(let message):
+            Text(message).font(.caption).foregroundStyle(.red)
+        default:
+            EmptyView()
+        }
+    }
+
+    // MARK: Low Power Mode
+
+    private var lowPowerRow: some View {
+        Toggle(isOn: Binding(get: { lowPower.isOn }, set: { on in DispatchQueue.main.async { lowPower.set(on) } })) {
+            HStack(spacing: 6) {
+                Image(systemName: "leaf.fill").foregroundStyle(lowPower.isOn ? Color.yellow : Color.secondary)
+                Text("Low Power Mode").font(.callout)
+            }
+        }
+        .toggleStyle(.switch)
+        .controlSize(.small)
+        .help("Slows the Mac a little to make the battery last longer. macOS asks for your password to switch it.")
+    }
+
+    // MARK: Top apps
+
+    private var topApps: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Using the most power").font(.caption).foregroundStyle(.secondary)
+            if usage.top.isEmpty {
+                Text("No app is working hard right now.").font(.caption).foregroundStyle(.tertiary)
+            } else {
+                ForEach(usage.top) { app in
+                    HStack(spacing: 8) {
+                        Image(nsImage: app.icon).resizable().frame(width: 18, height: 18)
+                        Text(app.name).font(.callout).lineLimit(1)
+                        Spacer()
+                        Text(app.impact)
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(app.impact == "High" ? Color.red : app.impact == "Medium" ? Color.orange : Color.secondary)
+                    }
+                }
+            }
         }
     }
 

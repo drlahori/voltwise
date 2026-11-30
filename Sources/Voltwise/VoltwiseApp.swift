@@ -5,6 +5,13 @@ import SwiftUI
 struct VoltwiseApp: App {
     @StateObject private var monitor = BatteryMonitor()
 
+    init() {
+        // Start these at launch so they have data by the time the panel opens.
+        _ = AppUsageMonitor.shared
+        _ = Updater.shared
+        _ = LowPowerMode.shared
+    }
+
     var body: some Scene {
         MenuBarExtra {
             MenuView().environmentObject(monitor)

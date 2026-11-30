@@ -249,6 +249,7 @@ struct SettingsTab: View {
     @AppStorage(Prefs.Key.showPercent) private var showPercent = true
     @AppStorage(Prefs.Key.showTime) private var showTime = false
     @AppStorage(Prefs.Key.menuIconStyle) private var iconStyle = MenuIconStyle.battery.rawValue
+    @ObservedObject private var updater = Updater.shared
     @AppStorage(Prefs.Key.lowAlert) private var lowAlert = true
     @AppStorage(Prefs.Key.lowThreshold) private var lowThreshold = 20
     @AppStorage(Prefs.Key.limitAlert) private var limitAlert = true
@@ -260,6 +261,18 @@ struct SettingsTab: View {
     @AppStorage(Prefs.Key.historyDays) private var historyDays = 30.0
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
     @State private var confirmClear = false
+
+    private var updateText: String {
+        if !updater.canUpdate { return "Updates work when Voltwise is built with build-app.sh." }
+        switch updater.state {
+        case .checking: return "Checking…"
+        case .upToDate: return "Voltwise is up to date."
+        case .available: return "A new version is ready."
+        case .updating: return "Updating… Voltwise will reopen by itself."
+        case .failed(let m): return m
+        case .unknown: return "Couldn't check right now (no internet?)."
+        }
+    }
 
     var body: some View {
         Form {
@@ -280,6 +293,18 @@ struct SettingsTab: View {
                     .onChange(of: launchAtLogin) { on in
                         if on { try? SMAppService.mainApp.register() } else { try? SMAppService.mainApp.unregister() }
                     }
+            }
+            Section("Updates") {
+                HStack {
+                    Text(updateText)
+                    Spacer()
+                    if updater.state == .available {
+                        Button("Update now") { updater.update() }
+                    } else {
+                        Button("Check now") { updater.check() }
+                            .disabled(!updater.canUpdate || updater.state == .checking || updater.state == .updating)
+                    }
+                }
             }
             Section("Smart alerts") {
                 Toggle("Low battery", isOn: $lowAlert)
