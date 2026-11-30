@@ -37,7 +37,7 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 
 ## Next
 1. User tests the new features on the Mac (animations, leaf, colours, notifications, update notification) and sends screenshots; fix issues.
-2. Swap README mockup images for real screenshots.
+2. Swap README mockup images for real screenshots (README has panel, menu bar states and 5 dashboard tab previews in docs/images, generated as static HTML from the current code layout with example data).
 3. User adds repo About description + topics on GitHub.
 4. When stable: release 1.0 (Actions → Release → Run workflow).
 

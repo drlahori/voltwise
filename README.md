@@ -43,13 +43,54 @@
 - Recent unplugged and charging sessions
 
 ### Dashboard
-- **History:** battery level over 24 hours, 7 days or 30 days, typical drain rate and how long a full charge lasts you
-- **Sessions:** every unplug and charge, with start → end %, drain or charge rate and energy used, exportable to CSV
-- **Health:** health %, capacity now vs. when new, cycles (of ~1000 rated), temperature, voltage, charger, and a daily trend
-- **Battery Check:** a quick verdict (Like new / Good / Worn / Service recommended), a full capacity test, and a one-page PDF report.
-  Handy when buying a used Mac.
-- **Settings:** icon style, colours, notifications, history length and launch at login
-- Smooth, animated tabs
+
+Click **Open Dashboard…** in the panel. Five tabs, with a smooth animated switch between them.
+
+#### History: how your battery level changed
+Battery level over **24 hours, 7 days or 30 days**. Orange dots are time on battery, green dots are time plugged in.
+Across the top: your typical drain rate, how long a full charge lasts *you*, your average and longest time unplugged,
+and how many times you charged.
+
+<p align="center"><img src="docs/images/dashboard-history.png" width="720" alt="History tab: battery level chart with drain and charge summary"></p>
+
+#### Sessions: every unplug and every charge
+Each time you unplug or plug in, Voltwise starts a new **session**. You can see how long it lasted, the battery
+% at the start and end, how fast it drained or charged (% per hour), and the energy used or added (Wh).
+Time asleep is left out, so the rates show real use. Filter by **On battery** or **Charging**, or
+**Export CSV…** to open it in a spreadsheet.
+
+<p align="center"><img src="docs/images/dashboard-sessions.png" width="720" alt="Sessions tab: list of on-battery and charging sessions"></p>
+
+#### Health: how worn your battery is
+- **Health %:** how much charge the battery holds now compared with when it was new. The bar shows the
+  capacity in mAh, now vs. new.
+- **Charge cycles:** against the ~1000 Apple rates Mac batteries for.
+- **Temperature**, **voltage** and the **charger** you're using.
+
+Voltwise saves one health reading a day, so **Health over time** shows the slow trend.
+
+<p align="center"><img src="docs/images/dashboard-health.png" width="720" alt="Health tab: health percentage, capacity bar, cycles, temperature and trend chart"></p>
+
+#### Battery Check: is this battery OK?
+Great for checking a new or second-hand Mac.
+- **Quick check:** an instant verdict (**Like new, Good, Worn** or **Service recommended**) with each
+  point explained.
+- **Capacity test:** charge to 100%, use the Mac down to 10%, and Voltwise measures how much energy the
+  battery really delivered against its rating. Time asleep and time plugged in are left out.
+- **Report:** a one-page battery report you can save as a PDF or copy as text, handy when selling or buying a Mac.
+
+<p align="center"><img src="docs/images/dashboard-battery-check.png" width="720" alt="Battery Check tab: verdict, checklist and capacity bars"></p>
+
+#### Settings: make it yours
+- **Menu bar:** icon style, colour by battery level (with a key explaining the colours), show the %
+  and/or time left, launch at login.
+- **Notifications:** one switch to turn them all off, or pick them one by one.
+- **Updates:** see whether you're up to date, or check now.
+- **History:** how long to keep chart data, or clear it.
+
+<p align="center"><img src="docs/images/dashboard-settings.png" width="720" alt="Settings tab: menu bar, notifications and updates"></p>
+
+> The dashboard pictures are design previews, using example data for the charts and lists.
 
 ### Notifications (each one can be turned off, or all at once)
 - Low battery, with time left
