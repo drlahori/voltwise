@@ -179,6 +179,12 @@ final class BatteryMonitor: ObservableObject {
             if let t = s.systemTimeToEmpty {
                 return Estimate(minutes: t, target: nil, source: "macOS estimate")
             }
+            // Right after waking, there's no recent data yet: use this trip so far.
+            if let session = currentSession, session.kind == .onBattery,
+               session.awakeDuration > 10 * 60, session.percentChange <= -1,
+               let rate = session.percentPerHour, rate < -0.5 {
+                return Estimate(minutes: Int(s.precisePercent / -rate * 60), target: nil, source: "based on this session")
+            }
             if let rate = typicalDrainRate {
                 return Estimate(minutes: Int(s.precisePercent / -rate * 60), target: nil, source: "based on your usual usage")
             }

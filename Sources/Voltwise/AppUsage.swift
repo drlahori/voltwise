@@ -88,7 +88,11 @@ final class AppUsageMonitor: ObservableObject {
         guard proc_pidpath(pid, &buf, UInt32(buf.count)) > 0 else { return nil }
         let path = String(cString: buf)
         guard let r = path.range(of: ".app/") else { return nil }   // apps only, not system services
-        return String(path[..<r.lowerBound]) + ".app"
+        let app = String(path[..<r.lowerBound]) + ".app"
+        // Skip hidden macOS parts (loginwindow, Dock, ...) and Voltwise itself.
+        if app.hasPrefix("/System/Library/") || app.hasPrefix("/Library/Apple/") { return nil }
+        if app == Bundle.main.bundlePath { return nil }
+        return app
     }
 
     private func name(for path: String) -> String {

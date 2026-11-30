@@ -83,7 +83,7 @@ struct MenuView: View {
                 stat("Temp", s.temperatureC.map { String(format: "%.1f°C", $0) } ?? "–")
             }
             GridRow {
-                stat(powerLabel(s), s.batteryWatts.map { String(format: "%.1f W", abs($0)) } ?? "–")
+                stat(powerLabel(s), s.batteryWatts.flatMap { abs($0) >= 0.05 ? String(format: "%.1f W", abs($0)) : nil } ?? "–")
                 stat("Adapter", s.adapterWatts.map { "\($0) W" } ?? "–")
                 stat("Today unplugged", Fmt.duration(monitor.timeOnBatteryToday))
             }
@@ -91,8 +91,8 @@ struct MenuView: View {
     }
 
     private func powerLabel(_ s: BatterySnapshot) -> String {
-        guard let w = s.batteryWatts else { return "Power" }
-        return w >= 0 ? "Power in" : "Power use"
+        guard let w = s.batteryWatts, abs(w) >= 0.05 else { return s.isPluggedIn ? "Power in" : "Power use" }
+        return w > 0 ? "Power in" : "Power use"
     }
 
     private func stat(_ title: String, _ value: String) -> some View {
@@ -131,14 +131,16 @@ struct MenuView: View {
     // MARK: Low Power Mode
 
     private var lowPowerRow: some View {
-        Toggle(isOn: Binding(get: { lowPower.isOn }, set: { on in DispatchQueue.main.async { lowPower.set(on) } })) {
-            HStack(spacing: 6) {
-                Image(systemName: "leaf.fill").foregroundStyle(lowPower.isOn ? Color.yellow : Color.secondary)
-                Text("Low Power Mode").font(.callout)
-            }
+        HStack(spacing: 6) {
+            Image(systemName: "leaf.fill").foregroundStyle(lowPower.isOn ? Color.yellow : Color.secondary)
+            Text("Low Power Mode").font(.callout)
+            Spacer()
+            Toggle("Low Power Mode", isOn: Binding(get: { lowPower.isOn },
+                                                   set: { on in DispatchQueue.main.async { lowPower.set(on) } }))
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .controlSize(.small)
         }
-        .toggleStyle(.switch)
-        .controlSize(.small)
         .help("Slows the Mac a little to make the battery last longer. macOS asks for your password to switch it.")
     }
 
@@ -155,9 +157,12 @@ struct MenuView: View {
                         Image(nsImage: app.icon).resizable().frame(width: 18, height: 18)
                         Text(app.name).font(.callout).lineLimit(1)
                         Spacer()
+                        let tint = app.impact == "High" ? Color.red : app.impact == "Medium" ? Color.orange : Color.green
                         Text(app.impact)
-                            .font(.caption.weight(.medium))
-                            .foregroundStyle(app.impact == "High" ? Color.red : app.impact == "Medium" ? Color.orange : Color.secondary)
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(tint)
+                            .padding(.horizontal, 7).padding(.vertical, 2)
+                            .background(Capsule().fill(tint.opacity(0.15)))
                     }
                 }
             }
@@ -185,7 +190,7 @@ struct MenuView: View {
                 }
                 .chartXScale(domain: cutoff...now)   // always show the full 6 hours
                 .chartXAxis {
-                    AxisMarks(values: .stride(by: .hour, count: 2)) { _ in
+                    AxisMarks(values: hourMarks(from: cutoff, to: now)) { _ in
                         AxisGridLine()
                         AxisValueLabel(format: .dateTime.hour())
                     }
@@ -197,14 +202,29 @@ struct MenuView: View {
         }
     }
 
+    /// Every 2nd whole hour in the window, leaving out any too close to either edge
+    /// (where the label would be cut off).
+    private func hourMarks(from start: Date, to end: Date) -> [Date] {
+        let cal = Calendar.current
+        guard var t = cal.nextDate(after: start, matching: DateComponents(minute: 0), matchingPolicy: .nextTime)
+        else { return [] }
+        var marks: [Date] = []
+        while t < end {
+            if t.timeIntervalSince(start) > 30 * 60, end.timeIntervalSince(t) > 45 * 60,
+               cal.component(.hour, from: t) % 2 == 0 { marks.append(t) }
+            t = t.addingTimeInterval(3600)
+        }
+        return marks
+    }
+
     // MARK: Recent sessions
 
-    private var recentSessions: some View {
-        let closed = monitor.log.sessions.filter { !$0.isOpen }.suffix(3).reversed()
-        return VStack(alignment: .leading, spacing: 4) {
-            if !closed.isEmpty {
+    @ViewBuilder private var recentSessions: some View {
+        let closed = Array(monitor.log.sessions.filter { !$0.isOpen }.suffix(3).reversed())
+        if !closed.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
                 Text("Recent").font(.caption).foregroundStyle(.secondary)
-                ForEach(Array(closed)) { SessionRow(session: $0, compact: true) }
+                ForEach(closed) { SessionRow(session: $0, compact: true) }
             }
         }
     }

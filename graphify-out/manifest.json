@@ -12,15 +12,15 @@
     "semantic_hash": ""
   },
   "Sources/Voltwise/BatteryMonitor.swift": {
-    "mtime": 1796039280.0433173,
-    "seen": 1796039295.3080602,
-    "ast_hash": "3043108ad5c65834380cf8a05df218a2",
+    "mtime": 1796041042.7348583,
+    "seen": 1796041056.0844836,
+    "ast_hash": "797b7ecf503f5ab24a6d8af5c57818e7",
     "semantic_hash": ""
   },
   "Sources/Voltwise/BatteryReader.swift": {
-    "mtime": 1796038962.7653382,
-    "seen": 1796039295.3080616,
-    "ast_hash": "e66a8cf3aee0c0c6e61e3a73eddaa572",
+    "mtime": 1796041042.7340684,
+    "seen": 1796041056.0844853,
+    "ast_hash": "e2619ab452bc2e5252f255111b9a365f",
     "semantic_hash": ""
   },
   "Sources/Voltwise/DashboardView.swift": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "Sources/Voltwise/MenuView.swift": {
-    "mtime": 1796040444.1449358,
-    "seen": 1796040444.9911795,
-    "ast_hash": "72b5bcb43530b4d58af5b73535c069d6",
+    "mtime": 1796041051.8360806,
+    "seen": 1796041056.0844903,
+    "ast_hash": "6f0256de0fb1062eaa77e5e1f83a66a2",
     "semantic_hash": ""
   },
   "Sources/Voltwise/Models.swift": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796040444.1453757,
-    "seen": 1796040444.9912784,
-    "ast_hash": "9baea0eb54f2878ecea0ba645319a7df",
+    "mtime": 1796041051.8487988,
+    "seen": 1796041056.084502,
+    "ast_hash": "2fac67a6ad8735b60fe3c72a2690a76e",
     "semantic_hash": ""
   },
   "README.md": {
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "Sources/Voltwise/AppUsage.swift": {
-    "mtime": 1796040404.62302,
-    "seen": 1796040444.9911637,
-    "ast_hash": "862468f0c5abe3d618af211078b839e7",
+    "mtime": 1796041042.7352235,
+    "seen": 1796041056.0844784,
+    "ast_hash": "ea89a0e0aa12d0c705fab38cadc292c2",
     "semantic_hash": ""
   },
   "Sources/Voltwise/LowPowerMode.swift": {

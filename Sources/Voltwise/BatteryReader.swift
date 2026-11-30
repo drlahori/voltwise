@@ -88,7 +88,8 @@ enum BatteryReader {
         s.cycleCount = int(d["CycleCount"])
         if let t = int(d["Temperature"]) { s.temperatureC = Double(t) / 100 }
         if let v = int(d["Voltage"]) { s.voltage = Double(v) / 1000 }
-        if let a = int(d["Amperage"]) { s.amperage = Double(a) / 1000 }
+        // InstantAmperage is the live reading on newer Macs; Amperage can lag or read 0.
+        if let a = int(d["InstantAmperage"]) ?? int(d["Amperage"]), a != 0 { s.amperage = Double(a) / 1000 }
         s.designCapacity = int(d["DesignCapacity"])
         // Apple silicon reports MaxCapacity as a percentage, so prefer the raw mAh values.
         s.maxCapacity = int(d["AppleRawMaxCapacity"])
