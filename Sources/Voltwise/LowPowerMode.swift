@@ -10,7 +10,15 @@ final class LowPowerMode: ObservableObject {
     private init() {
         NotificationCenter.default.addObserver(forName: .NSProcessInfoPowerStateDidChange,
                                                object: nil, queue: .main) { [weak self] _ in
-            self?.isOn = ProcessInfo.processInfo.isLowPowerModeEnabled
+            guard let self else { return }
+            let now = ProcessInfo.processInfo.isLowPowerModeEnabled
+            if now != self.isOn, Prefs.lowPowerAlert {
+                Notifier.post(id: "lowPower",
+                              title: now ? "Low Power Mode on" : "Low Power Mode off",
+                              body: now ? "Your Mac will run a little slower to make the battery last longer."
+                                        : "Your Mac is back to full speed.")
+            }
+            self.isOn = now
         }
     }
 

@@ -1,9 +1,8 @@
 {
   "0": "BatteryMonitor",
-  "1": "Verdict",
   "2": "Updater",
   "3": "LowPowerMode",
-  "4": "String",
+  "4": "BatterySnapshot",
   "5": "View",
   "6": ".image",
   "7": "Voltwise",
@@ -15,6 +14,5 @@
   "13": "Prefs",
   "14": "AppUsageMonitor",
   "15": "MenuIconStyle",
-  "16": "BatterySnapshot",
-  "17": "Phase"
+  "16": "BatterySnapshot"
 }

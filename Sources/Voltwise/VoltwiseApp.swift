@@ -32,6 +32,7 @@ struct MenuBarLabel: View {
     @AppStorage(Prefs.Key.menuIconStyle) private var style = MenuIconStyle.battery.rawValue
     @AppStorage(Prefs.Key.colorIcon) private var colorIcon = false
     @ObservedObject private var theme = ThemeWatcher.shared
+    @ObservedObject private var lowPower = LowPowerMode.shared
 
     var body: some View {
         let s = monitor.current
@@ -42,7 +43,8 @@ struct MenuBarLabel: View {
                                              showPercent: showPercent,
                                              timeText: time,
                                              colored: colorIcon,
-                                             dark: theme.isDark))
+                                             dark: theme.isDark,
+                                             lowPower: lowPower.isOn))
     }
 }
 
@@ -90,7 +92,7 @@ enum MenuBarRenderer {
     /// colours (not a template), so text uses white or black to match Light/Dark mode.
     static func image(style: MenuIconStyle, percent: Int?, pluggedIn: Bool,
                       showPercent: Bool, timeText: String?,
-                      colored: Bool = false, dark: Bool = false) -> NSImage {
+                      colored: Bool = false, dark: Bool = false, lowPower: Bool = false) -> NSImage {
         let pct = max(0, min(100, percent ?? 0))
         ink = colored ? (dark ? NSColor.white : NSColor.black) : NSColor.black
         levelColor = colored ? color(forLevel: pct, pluggedIn: pluggedIn) : NSColor.black
@@ -104,7 +106,10 @@ enum MenuBarRenderer {
         let textSize = text.isEmpty ? NSSize.zero : (text as NSString).size(withAttributes: attrs)
         let glyph = glyphSize(style, pluggedIn: pluggedIn)
         let gap: CGFloat = text.isEmpty ? 0 : 4
-        let size = NSSize(width: ceil(textSize.width) + gap + glyph.width, height: height)
+        // A leaf at the very start while Low Power Mode is on.
+        let leaf = lowPower ? leafImage() : nil
+        let leafWidth = leaf.map { $0.size.width + 3 } ?? 0
+        let size = NSSize(width: leafWidth + ceil(textSize.width) + gap + glyph.width, height: height)
 
         let image = NSImage(size: size)
         let scale: CGFloat = 2   // sharp on Retina screens
@@ -117,8 +122,14 @@ enum MenuBarRenderer {
 
         NSGraphicsContext.saveGraphicsState()
         NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+        if let leaf {
+            let r = NSRect(x: 0, y: (height - leaf.size.height) / 2, width: leaf.size.width, height: leaf.size.height)
+            leaf.draw(in: r)
+            (colored ? NSColor.systemYellow : ink).set()
+            r.fill(using: .sourceAtop)   // tint the leaf
+        }
         if !text.isEmpty {
-            (text as NSString).draw(at: NSPoint(x: 0, y: (height - textSize.height) / 2), withAttributes: attrs)
+            (text as NSString).draw(at: NSPoint(x: leafWidth, y: (height - textSize.height) / 2), withAttributes: attrs)
         }
         let transform = NSAffineTransform()
         transform.translateX(by: size.width - glyph.width, yBy: (height - glyph.height) / 2)
@@ -211,6 +222,11 @@ enum MenuBarRenderer {
         ink.withAlphaComponent(0.3).setStroke(); arc(to: 1).stroke()
         if level > 0 { levelColor.setStroke(); arc(to: level).stroke() }
         if pluggedIn { drawBolt(in: NSRect(x: 5.2, y: 3.8, width: 5.6, height: 8.4), cutGap: false) }
+    }
+
+    private static func leafImage() -> NSImage? {
+        NSImage(systemSymbolName: "leaf.fill", accessibilityDescription: "Low Power Mode")?
+            .withSymbolConfiguration(.init(pointSize: 11, weight: .semibold))
     }
 
     private static func symbolImage(_ pct: Int, pluggedIn: Bool) -> NSImage? {

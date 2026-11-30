@@ -111,6 +111,8 @@ enum Prefs {
         static let historyDays = "historyDays"
         static let menuIconStyle = "menuIconStyle"
         static let colorIcon = "colorIcon"
+        static let notificationsOn = "notificationsOn"
+        static let lowPowerAlert = "lowPowerAlert"
     }
 
     static func registerDefaults() {
@@ -128,6 +130,8 @@ enum Prefs {
             Key.historyDays: 30,
             Key.menuIconStyle: "battery",
             Key.colorIcon: false,
+            Key.notificationsOn: true,
+            Key.lowPowerAlert: true,
         ])
     }
 
@@ -140,6 +144,8 @@ enum Prefs {
     static var tempAlert: Bool { d.bool(forKey: Key.tempAlert) }
     static var tempThreshold: Double { d.double(forKey: Key.tempThreshold) }
     static var sleepDrainAlert: Bool { d.bool(forKey: Key.sleepDrainAlert) }
+    static var notificationsOn: Bool { d.bool(forKey: Key.notificationsOn) }
+    static var lowPowerAlert: Bool { d.bool(forKey: Key.lowPowerAlert) }
     static var historyDays: Double { max(1, d.double(forKey: Key.historyDays)) }
 }
 

@@ -48,6 +48,12 @@ final class Notifier {
     }
 
     func send(id: String, title: String, body: String) {
+        Notifier.post(id: id, title: title, body: body)
+    }
+
+    /// Shows a notification, unless the user turned Voltwise notifications off in Settings.
+    static func post(id: String, title: String, body: String) {
+        guard Prefs.notificationsOn else { return }
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body

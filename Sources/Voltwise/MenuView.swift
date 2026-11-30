@@ -8,6 +8,7 @@ struct MenuView: View {
     @ObservedObject private var updater = Updater.shared
     @ObservedObject private var lowPower = LowPowerMode.shared
     @ObservedObject private var usage = AppUsageMonitor.shared
+    @AppStorage(Prefs.Key.colorIcon) private var colorIcon = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -43,12 +44,23 @@ struct MenuView: View {
             Text("\(s.percent)%")
                 .font(.system(size: 46, weight: .semibold, design: .rounded))
                 .monospacedDigit()
-                .foregroundStyle(s.percent <= Prefs.lowThreshold && !s.isPluggedIn ? Color.red : Color.primary)
+                .foregroundStyle(percentColor(s))
             VStack(alignment: .leading, spacing: 3) {
                 Text(statusTitle(s)).font(.system(size: 16, weight: .bold))
                 Text(statusDetail(s)).font(.system(size: 14)).foregroundStyle(.secondary)
+                if lowPower.isOn {
+                    Label("Low Power Mode on", systemImage: "leaf.fill")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Color.yellow)
+                }
             }
         }
+    }
+
+    /// Matches the menu bar icon's colour when "Colour icon by battery level" is on.
+    private func percentColor(_ s: BatterySnapshot) -> Color {
+        if colorIcon { return Color(nsColor: MenuBarRenderer.color(forLevel: s.percent, pluggedIn: s.isPluggedIn)) }
+        return s.percent <= Prefs.lowThreshold && !s.isPluggedIn ? Color.red : Color.primary
     }
 
     private func statusTitle(_ s: BatterySnapshot) -> String {

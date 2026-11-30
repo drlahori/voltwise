@@ -24,33 +24,33 @@
     "semantic_hash": ""
   },
   "Sources/Voltwise/DashboardView.swift": {
-    "mtime": 1796041443.1369717,
-    "seen": 1796041451.1356618,
-    "ast_hash": "ef944023aad515eb8aae3af0b55f5188",
+    "mtime": 1796041874.7125142,
+    "seen": 1796041884.9129057,
+    "ast_hash": "db21926b05a3131aa0fd19ba942cac8b",
     "semantic_hash": ""
   },
   "Sources/Voltwise/MenuView.swift": {
-    "mtime": 1796041620.0981066,
-    "seen": 1796041620.5590167,
-    "ast_hash": "ee4838135c2747099589ea8d162d7e08",
+    "mtime": 1796041874.7121248,
+    "seen": 1796041884.912909,
+    "ast_hash": "df235899a356b6b98867e90798cc9b72",
     "semantic_hash": ""
   },
   "Sources/Voltwise/Models.swift": {
-    "mtime": 1796041443.1367366,
-    "seen": 1796041451.1356666,
-    "ast_hash": "09b48f6d3d18af8a0c6f2eba1d52d37d",
+    "mtime": 1796041855.092661,
+    "seen": 1796041884.9129107,
+    "ast_hash": "6928f8a01c92871b624838bb1efb623a",
     "semantic_hash": ""
   },
   "Sources/Voltwise/Notifier.swift": {
-    "mtime": 1796038962.7653382,
-    "seen": 1796039295.3080673,
-    "ast_hash": "6bbf3c773fe5ffe97ca097d2360f3f27",
+    "mtime": 1796041855.0928311,
+    "seen": 1796041884.9129121,
+    "ast_hash": "fa013f3c152e184dcccfe453fada3cdc",
     "semantic_hash": ""
   },
   "Sources/Voltwise/VoltwiseApp.swift": {
-    "mtime": 1796041443.136469,
-    "seen": 1796041451.1356719,
-    "ast_hash": "8137bd34004bcfaa5d4c9c8a99faeef5",
+    "mtime": 1796041855.092281,
+    "seen": 1796041884.9129152,
+    "ast_hash": "16a52a206fba284c214e2c519bb1ed6d",
     "semantic_hash": ""
   },
   "build-app.sh": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796041620.0984495,
-    "seen": 1796041620.5590303,
-    "ast_hash": "61a96541e229110fdd0dbb98850c3bcd",
+    "mtime": 1796041884.3511612,
+    "seen": 1796041884.9129224,
+    "ast_hash": "f7c09788acf5164713cd09b8fd680634",
     "semantic_hash": ""
   },
   "README.md": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "Sources/Voltwise/LowPowerMode.swift": {
-    "mtime": 1796040404.6215785,
-    "seen": 1796040444.9911776,
-    "ast_hash": "4bbcafc68f6af2b926ecabe5d6d8dfe7",
+    "mtime": 1796041874.7116487,
+    "seen": 1796041884.9129076,
+    "ast_hash": "b09f492f7a177471a66e728e3c2e2131",
     "semantic_hash": ""
   },
   "Sources/Voltwise/Updater.swift": {

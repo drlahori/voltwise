@@ -3,6 +3,7 @@ import Charts
 import ServiceManagement
 import SwiftUI
 import UniformTypeIdentifiers
+import UserNotifications
 
 struct DashboardView: View {
     var body: some View {
@@ -250,6 +251,9 @@ struct SettingsTab: View {
     @AppStorage(Prefs.Key.showTime) private var showTime = false
     @AppStorage(Prefs.Key.menuIconStyle) private var iconStyle = MenuIconStyle.battery.rawValue
     @AppStorage(Prefs.Key.colorIcon) private var colorIcon = false
+    @AppStorage(Prefs.Key.notificationsOn) private var notificationsOn = true
+    @AppStorage(Prefs.Key.lowPowerAlert) private var lowPowerAlert = true
+    @State private var macBlocksNotifications = false
     @ObservedObject private var updater = Updater.shared
     @AppStorage(Prefs.Key.lowAlert) private var lowAlert = true
     @AppStorage(Prefs.Key.lowThreshold) private var lowThreshold = 20
@@ -262,6 +266,20 @@ struct SettingsTab: View {
     @AppStorage(Prefs.Key.historyDays) private var historyDays = 30.0
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
     @State private var confirmClear = false
+
+    private func legend(_ color: Color, _ name: String, _ meaning: String) -> some View {
+        HStack(spacing: 10) {
+            Circle().fill(color).frame(width: 12, height: 12).frame(width: 14)
+            Text(name).fontWeight(.semibold).frame(width: 56, alignment: .leading)
+            Text(meaning).foregroundStyle(.secondary)
+        }
+    }
+
+    private func checkPermission() {
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            DispatchQueue.main.async { macBlocksNotifications = settings.authorizationStatus == .denied }
+        }
+    }
 
     private var updateText: String {
         if !updater.canUpdate { return "Updates work when Voltwise is built with build-app.sh." }
@@ -290,7 +308,16 @@ struct SettingsTab: View {
                 }
                 Toggle(isOn: $colorIcon) {
                     Text("Colour icon by battery level")
-                    Text("Green above 50%, yellow below, red at your low-battery level. Green while charging.")
+                    Text("The icon's colour shows how much charge is left at a glance.")
+                }
+                if colorIcon {
+                    legend(.green, "Green", "50% or more, or charging")
+                    legend(.yellow, "Yellow", "Below 50%")
+                    legend(.red, "Red", "At or below your low-battery level (\(lowThreshold)%)")
+                }
+                HStack(spacing: 10) {
+                    Image(systemName: "leaf.fill").foregroundStyle(Color.yellow).frame(width: 14)
+                    Text("A leaf appears while Low Power Mode is on.").foregroundStyle(.secondary)
                 }
                 Toggle("Show percentage", isOn: $showPercent)
                 Toggle("Show time remaining", isOn: $showTime)
@@ -311,7 +338,25 @@ struct SettingsTab: View {
                     }
                 }
             }
-            Section("Smart alerts") {
+            Section("Notifications") {
+                Toggle(isOn: $notificationsOn) {
+                    Text("Allow Voltwise notifications")
+                    Text("Turn off to silence all of them. You can also pick them one by one below.")
+                }
+                if notificationsOn && macBlocksNotifications {
+                    HStack {
+                        Label("macOS is blocking Voltwise's notifications.", systemImage: "exclamationmark.triangle.fill")
+                            .foregroundStyle(Color.orange)
+                        Spacer()
+                        Button("Open Settings") {
+                            if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension") {
+                                NSWorkspace.shared.open(url)
+                            }
+                        }
+                    }
+                }
+            }
+            Section("Notify me when…") {
                 Toggle("Low battery", isOn: $lowAlert)
                 Stepper("Warn at \(lowThreshold)%", value: $lowThreshold, in: 5...50, step: 5).disabled(!lowAlert)
                 Toggle("Remind me to unplug (protects battery health)", isOn: $limitAlert)
@@ -320,13 +365,17 @@ struct SettingsTab: View {
                 Toggle("Battery too hot", isOn: $tempAlert)
                 Stepper("Hot above \(Int(tempThreshold))°C", value: $tempThreshold, in: 30...50, step: 1).disabled(!tempAlert)
                 Toggle("Unusual drain while asleep", isOn: $sleepDrainAlert)
+                Toggle("Low Power Mode turns on or off", isOn: $lowPowerAlert)
             }
+            .disabled(!notificationsOn)
             Section("History") {
                 Stepper("Keep chart data for \(Int(historyDays)) days", value: $historyDays, in: 7...365, step: 7)
                 Button("Clear all history…", role: .destructive) { confirmClear = true }
             }
         }
         .formStyle(.grouped)
+        .onAppear(perform: checkPermission)
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in checkPermission() }
         .confirmationDialog("Delete all battery history?", isPresented: $confirmClear) {
             Button("Delete", role: .destructive) { monitor.clearHistory() }
         }
