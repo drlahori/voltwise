@@ -1,97 +1,97 @@
 {
   ".claude/settings.json": {
-    "mtime": 1796038328.757835,
-    "seen": 1796038335.171592,
+    "mtime": 1796038962.764166,
+    "seen": 1796039295.3080459,
     "ast_hash": "0a0ef578e59e2bb38c69f1dcb49a0e1a",
     "semantic_hash": ""
   },
   "Package.swift": {
-    "mtime": 1796037762.0513027,
-    "seen": 1796038335.171601,
+    "mtime": 1796038962.7646034,
+    "seen": 1796039295.308054,
     "ast_hash": "b952a8ce788dfa1a0f2e5b8ce00b132a",
     "semantic_hash": ""
   },
   "Sources/Voltwise/BatteryMonitor.swift": {
-    "mtime": 1796038619.0995226,
-    "seen": 1796038629.472155,
-    "ast_hash": "79fea14812a561ee0b330113458dbf06",
+    "mtime": 1796039280.0433173,
+    "seen": 1796039295.3080602,
+    "ast_hash": "3043108ad5c65834380cf8a05df218a2",
     "semantic_hash": ""
   },
   "Sources/Voltwise/BatteryReader.swift": {
-    "mtime": 1795965315.5813425,
-    "seen": 1796038335.171609,
+    "mtime": 1796038962.7653382,
+    "seen": 1796039295.3080616,
     "ast_hash": "e66a8cf3aee0c0c6e61e3a73eddaa572",
     "semantic_hash": ""
   },
   "Sources/Voltwise/DashboardView.swift": {
-    "mtime": 1796038619.0998569,
-    "seen": 1796038629.472159,
-    "ast_hash": "ef7ab6a2a0299c2eaeea708d8755d056",
+    "mtime": 1796039293.8820608,
+    "seen": 1796039295.308063,
+    "ast_hash": "aaad44c364ca667457f684b8a43eb358",
     "semantic_hash": ""
   },
   "Sources/Voltwise/MenuView.swift": {
-    "mtime": 1796037762.0506823,
-    "seen": 1796038335.1716135,
-    "ast_hash": "96f725b2e1a9b315a8f42bfb73910145",
+    "mtime": 1796039280.0424206,
+    "seen": 1796039295.3080642,
+    "ast_hash": "2aff0dd523f592c47a6f886f4dbfcb7e",
     "semantic_hash": ""
   },
   "Sources/Voltwise/Models.swift": {
-    "mtime": 1796038619.0992267,
-    "seen": 1796038629.472162,
+    "mtime": 1796038962.7653382,
+    "seen": 1796039295.3080661,
     "ast_hash": "ac880584b5534642147128d45d21113f",
     "semantic_hash": ""
   },
   "Sources/Voltwise/Notifier.swift": {
-    "mtime": 1795965183.3569367,
-    "seen": 1796038335.1716175,
+    "mtime": 1796038962.7653382,
+    "seen": 1796039295.3080673,
     "ast_hash": "6bbf3c773fe5ffe97ca097d2360f3f27",
     "semantic_hash": ""
   },
   "Sources/Voltwise/VoltwiseApp.swift": {
-    "mtime": 1796037762.0510674,
-    "seen": 1796038335.1716197,
+    "mtime": 1796038962.7653382,
+    "seen": 1796039295.3080685,
     "ast_hash": "1e99c9fe7757852fd19d3183d61c317a",
     "semantic_hash": ""
   },
   "build-app.sh": {
-    "mtime": 1796037762.0524158,
-    "seen": 1796038335.1716213,
+    "mtime": 1796038962.7653382,
+    "seen": 1796039295.30807,
     "ast_hash": "fffaea2405d3e431329320f427c6cf2a",
     "semantic_hash": ""
   },
   ".claude/CLAUDE.md": {
-    "mtime": 1796038328.7607589,
-    "seen": 1796038335.1716235,
+    "mtime": 1796038962.7636163,
+    "seen": 1796039295.308071,
     "ast_hash": "9b31786b637be3c13978bec4c2330752",
     "semantic_hash": ""
   },
   ".claude/skills/voltwise/SKILL.md": {
-    "mtime": 1796038350.3187084,
-    "seen": 1796038629.4721696,
+    "mtime": 1796038962.7646034,
+    "seen": 1796039295.308072,
     "ast_hash": "17a0b3bb2f507f6a82b79ed14b8710c4",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796038628.32752,
-    "seen": 1796038629.472171,
-    "ast_hash": "62cb1caaf77c77a084e7dc8b153304ad",
+    "mtime": 1796039293.882545,
+    "seen": 1796039295.308074,
+    "ast_hash": "8ebe018c1e17a3c82d859b6a25e41e3f",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796038628.3271186,
-    "seen": 1796038629.4721723,
+    "mtime": 1796038962.7646034,
+    "seen": 1796039295.3080754,
     "ast_hash": "a982ac8bd06a0d52812023bcb827cf27",
     "semantic_hash": ""
   },
   "Resources/AppIcon.svg": {
-    "mtime": 1796037848.1582875,
-    "seen": 1796038335.1716316,
+    "mtime": 1796038962.7646034,
+    "seen": 1796039295.3080766,
     "ast_hash": "51a8386215a0723df49fa4533b732d07",
     "semantic_hash": ""
   },
   "Sources/Voltwise/BatteryCheck.swift": {
-    "mtime": 1796038619.0984175,
-    "seen": 1796038629.472152,
+    "mtime": 1796038962.76522,
+    "seen": 1796039295.308058,
     "ast_hash": "7c4cd4060990700aeecf7fd12ab11f7d",
     "semantic_hash": ""
   }

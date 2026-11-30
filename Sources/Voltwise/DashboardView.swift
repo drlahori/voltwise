@@ -25,7 +25,8 @@ struct HistoryTab: View {
     @State private var hours = 24
 
     var body: some View {
-        let cutoff = Date().addingTimeInterval(-Double(hours) * 3600)
+        let now = Date()
+        let cutoff = now.addingTimeInterval(-Double(hours) * 3600)
         let points = monitor.log.samples.filter { $0.date > cutoff }
         let sessions = monitor.log.sessions.filter { $0.end > cutoff }
         let unplugged = sessions.filter { $0.kind == .onBattery && $0.awakeDuration > 10 * 60 }
@@ -61,6 +62,7 @@ struct HistoryTab: View {
                         .symbolSize(14)
                 }
                 .chartForegroundStyleScale(["On battery": Color.orange, "Plugged in": Color.green])
+                .chartXScale(domain: cutoff...now)   // always show the whole chosen range
                 .chartYScale(domain: 0...100)
                 .frame(minHeight: 260)
             }

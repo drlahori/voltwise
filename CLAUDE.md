@@ -10,14 +10,15 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - Renamed from "Battery Buddy" (name taken by another Mac app) to **Voltwise** (no app found with that name; not a trademark check).
 - Battery Check added to the code (Dashboard → Battery Check tab): quick check verdict, capacity test (energy integrated while discharging, sleep/plugged-in gaps excluded), PDF report via ImageRenderer.
 - First Mac build succeeded with no errors (2026-11-30). Mac folder: ~/Desktop/voltwise.
+- First run works: menu bar panel shows %, time left, health, cycles, temp, watts, chart, recent.
+- Fixed after first run: charts now always span the full range (6 h panel, 24h/7d/30d dashboard) instead of shrinking to the data; reopening the app within 10 min continues the current session, and sessions under 1 min are dropped (was showing "On battery 0m").
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
 ## Paused (2026-11-30)
-- **Doing:** first real run of Voltwise on the Mac.
-- **Done this session:** renamed to Voltwise, logo, GitHub repo, /voltwise shortcut, Graphify, Battery Check feature, first successful build.
-- **Stopped at:** build OK; user hasn't yet run `open build/Voltwise.app`.
-- **Next step:** user opens the app, checks the menu bar icon and numbers (vs System Settings → Battery) and Battery Check, sends screenshots; fix anything off. Then make AppIcon.icns.
-- **Open questions:** does everything display correctly; do the numbers match macOS?
+- **Doing:** checking the first real run on the Mac.
+- **Stopped at:** chart range + short-session fixes pushed; user needs to `git pull` and rebuild.
+- **Next step:** user pulls, rebuilds, compares numbers with System Settings → Battery (Health 93% vs Maximum Capacity), tries Dashboard + Battery Check.
+- **Open questions:** do the numbers match macOS?
 
 ## Next
 1. Turn `Resources/AppIcon.svg` into `AppIcon.icns` (build script picks it up automatically).

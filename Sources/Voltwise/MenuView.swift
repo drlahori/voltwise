@@ -99,7 +99,8 @@ struct MenuView: View {
     // MARK: Chart
 
     private var levelChart: some View {
-        let cutoff = Date().addingTimeInterval(-6 * 3600)
+        let now = Date()
+        let cutoff = now.addingTimeInterval(-6 * 3600)
         let points = monitor.log.samples.filter { $0.date > cutoff }
         return VStack(alignment: .leading, spacing: 4) {
             Text("Last 6 hours").font(.caption).foregroundStyle(.secondary)
@@ -113,6 +114,13 @@ struct MenuView: View {
                         .foregroundStyle(Color.green.opacity(0.18))
                     LineMark(x: .value("Time", p.date), y: .value("Battery", p.percent))
                         .foregroundStyle(Color.green)
+                }
+                .chartXScale(domain: cutoff...now)   // always show the full 6 hours
+                .chartXAxis {
+                    AxisMarks(values: .stride(by: .hour, count: 2)) { _ in
+                        AxisGridLine()
+                        AxisValueLabel(format: .dateTime.hour())
+                    }
                 }
                 .chartYScale(domain: 0...100)
                 .chartYAxis { AxisMarks(values: [0, 50, 100]) }

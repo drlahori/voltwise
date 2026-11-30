@@ -26,8 +26,13 @@ final class BatteryMonitor: ObservableObject {
     init() {
         Prefs.registerDefaults()
         log = LogStore.load()
-        // Sessions left open when the app last quit are closed where they stopped.
-        for i in log.sessions.indices { log.sessions[i].isOpen = false }
+        // Sessions left open when the app last quit are closed where they stopped,
+        // except the latest one if the app was only closed for a few minutes:
+        // that one carries on (refresh() closes it if the power state changed).
+        let resumable = log.sessions.lastIndex { $0.isOpen && Date().timeIntervalSince($0.end) < 10 * 60 }
+        for i in log.sessions.indices where i != resumable { log.sessions[i].isOpen = false }
+        // Drop very short sessions (e.g. from quickly reopening the app).
+        log.sessions.removeAll { !$0.isOpen && $0.duration < 60 }
         notifier.requestAuthorization()
         refresh()
         startObserving()
