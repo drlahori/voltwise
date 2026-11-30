@@ -1,61 +1,90 @@
-# Voltwise
+<p align="center">
+  <img src="docs/images/icon.png" width="128" alt="Voltwise app icon">
+</p>
 
-A small native macOS menu bar app that shows your battery at a glance, keeps a log of
-how you use it, and sends smart alerts to help the battery last longer.
+<h1 align="center">Voltwise</h1>
 
-Built with Swift + SwiftUI using only public Apple APIs. It needs no admin password,
-no helper tools and no special permissions. Requires macOS 13 Ventura or later.
+<p align="center">
+  <b>Your Mac's battery, at a glance.</b><br>
+  A small, native macOS menu bar app that shows your battery, logs how you use it,
+  and helps it last longer.
+</p>
+
+<p align="center">
+  macOS 13 Ventura or later · Swift + SwiftUI · public Apple APIs only · MIT licence
+</p>
+
+---
+
+<p align="center">
+  <img src="docs/images/panel.png" width="360" alt="The Voltwise drop-down panel">
+</p>
 
 ## Features
 
-**Menu bar**
-- Battery icon with percentage, plus optional time remaining (macOS's own icon can't show time)
-- Click it for a panel showing: status, time to empty / time to charge target, health, cycle count,
-  temperature, live watts in/out, charger wattage, time unplugged today, a 6-hour chart and recent sessions
+### In the menu bar
+- **Your choice of icon:** a battery like macOS's (filled to the exact level), a battery with the % inside,
+  the Voltwise gauge, or Apple's simple symbol
+- **Colour by battery level (optional):** green at 50% or more or while charging, yellow below 50%,
+  red at your low-battery level
+- **Leaf** while Low Power Mode is on
+- Optional time remaining next to the % (macOS's own icon can't show this)
 
-**Log**
-- Each time you unplug or plug in, a *session* is recorded: start and end time, start → end %,
-  drain or charge rate (%/hour), and energy used or added (Wh)
-- Time asleep is tracked separately, so drain rates reflect real use
-- History chart (24 h / 7 days / 30 days) and a daily battery-health trend
-- Export sessions to CSV
+<p align="center">
+  <img src="docs/images/menubar-states.png" width="760" alt="Menu bar icon styles, colours and the Low Power Mode leaf">
+</p>
 
-**Smart features**
-- **Smarter time estimates:** based on how fast your battery is actually draining or charging in the
-  last ~30 minutes. Falls back to macOS's estimate, then to your typical usage.
-- **Unplug reminder** at a target you choose (default 80%) to reduce battery wear
-- **Low battery** alert that includes how much time is left
-- **Sleep drain detection:** alerts you if the Mac lost ≥5% while asleep, which usually
-  means an app or accessory is keeping it awake
-- **Overheating** alert (default 40 °C)
-- **Your typical drain rate** and "a full charge lasts you about X hours"
-- Launch at login
+### The drop-down panel
+- Big battery %, status and a **smart time estimate** (based on how fast your battery is really draining)
+- Health, cycle count, temperature, live power use, charger wattage and time unplugged today
+- **Low Power Mode switch**
+- A 6-hour battery chart
+- **Using the most power:** the 3 apps working your Mac hardest right now (High / Medium / Low)
+- Recent unplugged and charging sessions
 
-**Battery Check** (great for checking a new or used Mac)
-- **Quick check:** instant verdict (Like new / Good / Worn / Service recommended) from cycle count,
-  health, capacity in mAh vs. rated, condition, temperature and charging
-- **Full capacity test:** charge to 100%, use the Mac down to 10%, and Voltwise measures the real
-  energy delivered (Wh) against the rated capacity. Time asleep and time plugged in are left out.
-- **Report:** one-page battery report, saved as PDF or copied as text
+### Dashboard
+- **History:** battery level over 24 hours, 7 days or 30 days, typical drain rate and how long a full charge lasts you
+- **Sessions:** every unplug and charge, with start → end %, drain or charge rate and energy used, exportable to CSV
+- **Health:** health %, capacity now vs. when new, cycles (of ~1000 rated), temperature, voltage, charger, and a daily trend
+- **Battery Check:** a quick verdict (Like new / Good / Worn / Service recommended), a full capacity test, and a one-page PDF report.
+  Handy when buying a used Mac.
+- **Settings:** icon style, colours, notifications, history length and launch at login
+- Smooth, animated tabs
 
-Data is stored locally in `~/Library/Application Support/Voltwise/log.json`.
+### Notifications (each one can be turned off, or all at once)
+- Low battery, with time left
+- Reminder to unplug at a level you choose (default 80%) to reduce battery wear
+- Fully charged
+- Battery too hot
+- Unusual drain while asleep (usually an app or accessory keeping the Mac awake)
+- Low Power Mode turned on or off
+- **A Voltwise update is ready**, with what's new and an **Update now** button
 
-## Build & run (on your Mac)
+### Updates without Terminal
+Voltwise checks GitHub every 15 minutes. When there's a new version, you get a notification and an
+**Update** button in the panel. One click and it rebuilds itself and reopens about a minute later.
 
-1. Install Xcode from the App Store (or just the command line tools: `xcode-select --install`).
-2. In Terminal:
+### Private by design
+Everything stays on your Mac, in `~/Library/Application Support/Voltwise/log.json`. Voltwise needs no admin
+password and installs no helper tools. The only time macOS asks for your password is when you switch
+Low Power Mode, because that's Apple's own setting. The only thing it fetches from the internet is the
+update check on GitHub.
 
-```bash
-cd voltwise
-./build-app.sh
-open "build/Voltwise.app"
-```
+## Install (build it on your Mac)
 
-Drag `build/Voltwise.app` into `/Applications` to keep it. The first time it runs, allow
-notifications when asked. On macOS 26 (Tahoe), you may also need to allow the icon under
-**System Settings → Menu Bar**.
+1. Install Xcode from the App Store, or just the command line tools:
+   ```bash
+   xcode-select --install
+   ```
+2. Download and build:
+   ```bash
+   git clone https://github.com/drlahori/voltwise.git ~/Desktop/voltwise
+   cd ~/Desktop/voltwise && ./build-app.sh && open build/Voltwise.app
+   ```
+3. Allow notifications when asked. To show only Voltwise's battery icon, turn off
+   **System Settings → Control Centre → Battery → Show in Menu Bar**.
 
-To work on the code in Xcode: `open Package.swift`.
+**Updating:** click **Update** in the Voltwise panel, or run `~/Desktop/voltwise/update.sh`.
 
 ## Letting other people install it
 
@@ -81,28 +110,31 @@ Also change `CFBundleIdentifier` in `Resources/Info.plist` to your own reverse-d
 
 ```
 Package.swift
-Resources/Info.plist          menu-bar-only app (LSUIElement), bundle ID, version
-build-app.sh                  builds, signs and zips the .app
+build-app.sh                  builds, signs and zips the .app (and records its version for updates)
+update.sh                     quit → download → rebuild → reopen
+Resources/                    Info.plist, AppIcon.svg / AppIcon.icns
+docs/images/                  pictures used in this README
 Sources/Voltwise/
-  VoltwiseApp.swift       app entry, menu bar icon, dashboard window
+  VoltwiseApp.swift           app entry, menu bar icon styles, dashboard window
+  MenuView.swift              the drop-down panel
+  DashboardView.swift         History / Sessions / Health / Settings, animated tab bar
+  AnimatedTabs.swift          the gliding tab switch and page slide
+  BatteryCheck.swift          quick check, capacity test, PDF report
   BatteryReader.swift         reads the battery via IOKit
   BatteryMonitor.swift        live updates, session log, smart estimates, sleep tracking
-  Notifier.swift              smart alerts
-  BatteryCheck.swift          quick check, capacity test, PDF report
+  AppUsage.swift              which apps are using the most power
+  LowPowerMode.swift          Low Power Mode status and switch
+  Notifier.swift              notifications and the "Update now" button
+  Updater.swift               checks GitHub for new versions and runs update.sh
   Models.swift                data types, JSON storage, preferences
-  MenuView.swift              the drop-down panel
-  DashboardView.swift         History / Sessions / Health / Settings
 ```
 
 ## Ideas for later
 
-- **Real charge limiting** (actually stop charging at 80%, like AlDente does). This needs a
-  privileged helper that writes to the SMC, so it can't go in the Mac App Store.
-- Show which apps are using the most energy
-- Widgets for the desktop / Notification Center
+- Desktop / Notification Centre widgets
 - iCloud sync of history between Macs
-- App icon (add `Resources/AppIcon.icns` and the build script will use it)
+- Real charge limiting (stop charging at 80%). It would need a privileged helper, so it's left out on purpose.
 
-## Updating
+## Licence
 
-Run `./update.sh` to quit Voltwise, pull the latest code, rebuild and reopen it in one step.
+MIT. See [LICENSE](LICENSE).

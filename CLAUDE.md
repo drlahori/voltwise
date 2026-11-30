@@ -23,6 +23,8 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - Approved mockup MenuBarStates built (not yet compiled): leaf.fill before the % in the menu bar while Low Power Mode is on (yellow when colour option on); Settings legend (green/yellow/red + leaf); panel big % takes the icon colour when colour option on; "Low Power Mode on" line under status.
 - Notifications: Settings → "Notifications" master switch "Allow Voltwise notifications" (Prefs.notificationsOn gates Notifier.post); warning + Open Settings button if macOS blocks them; "Notify me when…" list (low, unplug reminder, full, hot, sleep drain, NEW Low Power Mode on/off — only fires for changes made outside Voltwise).
 - Animations (not yet compiled): dashboard TabView replaced by custom AnimatedSegments bar (AnimatedTabs.swift) — highlight capsule glides (matchedGeometryEffect, spring), pages slide in from the direction of travel + fade. Same glide for History range (24h/7d/30d, chart animates) and Battery Check sections.
+- Gauge ring thicker (line 3.2, r 6.0). Updater checks every 15 min (GitHub JSON: sha + first line of message), panel banner shows "what's new", one notification per new version with "Update now" action (NotificationHandler delegate; banners shown even while app active); toggle "A Voltwise update is ready".
+- README rewritten for GitHub with icon, panel and menu bar images in docs/images (rendered from mockup artboards PanelText + MenuBarStates); repo description + topics set.
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
 ## Paused (2026-11-30)
