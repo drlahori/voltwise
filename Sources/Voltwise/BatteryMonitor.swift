@@ -12,7 +12,7 @@ final class BatteryMonitor: ObservableObject {
     }
 
     @Published private(set) var current: BatterySnapshot?
-    @Published private(set) var log: LogData
+    @Published var log: LogData
     @Published private(set) var estimate: Estimate?
 
     private var timer: Timer?
@@ -20,7 +20,8 @@ final class BatteryMonitor: ObservableObject {
     private var lastSampleDate = Date.distantPast
     private var recent: [(date: Date, level: Double)] = []   // high-res readings for rate maths
     private var sleepStart: (date: Date, percent: Int)?
-    private let notifier = Notifier()
+    let notifier = Notifier()
+    var capacityTestLastDate: Date?
 
     init() {
         Prefs.registerDefaults()
@@ -74,6 +75,7 @@ final class BatteryMonitor: ObservableObject {
         updateSession(with: snap)
         recordSample(snap)
         recordHealth(snap)
+        updateCapacityTest(snap)
         estimate = computeEstimate(snap)
         notifier.evaluate(snap, previous: previous, estimate: estimate)
     }

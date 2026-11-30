@@ -48,6 +48,7 @@ struct LogData: Codable {
     var samples: [Sample] = []
     var sessions: [Session] = []
     var health: [HealthRecord] = []
+    var capacityTest: CapacityTest?
 }
 
 /// Saves the log as JSON in ~/Library/Application Support/Voltwise/log.json

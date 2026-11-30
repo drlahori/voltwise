@@ -31,6 +31,13 @@ no helper tools and no special permissions. Requires macOS 13 Ventura or later.
 - **Your typical drain rate** and "a full charge lasts you about X hours"
 - Launch at login
 
+**Battery Check** (great for checking a new or used Mac)
+- **Quick check:** instant verdict (Like new / Good / Worn / Service recommended) from cycle count,
+  health, capacity in mAh vs. rated, condition, temperature and charging
+- **Full capacity test:** charge to 100%, use the Mac down to 10%, and Voltwise measures the real
+  energy delivered (Wh) against the rated capacity. Time asleep and time plugged in are left out.
+- **Report:** one-page battery report, saved as PDF or copied as text
+
 Data is stored locally in `~/Library/Application Support/Voltwise/log.json`.
 
 ## Build & run (on your Mac)
@@ -81,6 +88,7 @@ Sources/Voltwise/
   BatteryReader.swift         reads the battery via IOKit
   BatteryMonitor.swift        live updates, session log, smart estimates, sleep tracking
   Notifier.swift              smart alerts
+  BatteryCheck.swift          quick check, capacity test, PDF report
   Models.swift                data types, JSON storage, preferences
   MenuView.swift              the drop-down panel
   DashboardView.swift         History / Sessions / Health / Settings

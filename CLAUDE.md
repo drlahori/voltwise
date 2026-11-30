@@ -8,12 +8,12 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 ## Status (2026-11-30)
 - Full app code written (menu bar icon, drop-down panel, dashboard, session log, smart alerts). Not yet compiled — needs a Mac.
 - Renamed from "Battery Buddy" (name taken by another Mac app) to **Voltwise** (no app found with that name; not a trademark check).
+- Battery Check added to the code (Dashboard → Battery Check tab): quick check verdict, capacity test (energy integrated while discharging, sleep/plugged-in gaps excluded), PDF report via ImageRenderer.
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
 ## Next
 1. Turn `Resources/AppIcon.svg` into `AppIcon.icns` (build script picks it up automatically).
-2. Add Battery Check (quick check, capacity test, PDF report) to the app code.
-3. Build on the Mac and fix compiler errors.
+2. Build on the Mac and fix compiler errors (user makes a folder, clones, runs ./build-app.sh).
 
 ## graphify
 

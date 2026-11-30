@@ -10,6 +10,7 @@ struct DashboardView: View {
             HistoryTab().tabItem { Label("History", systemImage: "chart.xyaxis.line") }
             SessionsTab().tabItem { Label("Sessions", systemImage: "list.bullet") }
             HealthTab().tabItem { Label("Health", systemImage: "heart") }
+            BatteryCheckTab().tabItem { Label("Battery Check", systemImage: "checkmark.seal") }
             SettingsTab().tabItem { Label("Settings", systemImage: "gear") }
         }
         .padding()
