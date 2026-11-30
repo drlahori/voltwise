@@ -16,7 +16,12 @@ final class Updater: ObservableObject {
     private let builtCommit = Bundle.main.object(forInfoDictionaryKey: "VoltwiseCommit") as? String
     private var timer: Timer?
 
-    var canUpdate: Bool { sourceDir != nil && !(builtCommit ?? "").isEmpty }
+    /// True for copies downloaded from GitHub Releases (they can't rebuild themselves).
+    private let isRelease = (Bundle.main.object(forInfoDictionaryKey: "VoltwiseChannel") as? String) == "release"
+    private let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
+    private var releasePage: URL?
+
+    var canUpdate: Bool { isRelease || (sourceDir != nil && !(builtCommit ?? "").isEmpty) }
 
     private init() {
         check()
@@ -25,6 +30,7 @@ final class Updater: ObservableObject {
     }
 
     func check() {
+        if isRelease { checkRelease(); return }
         guard canUpdate, let built = builtCommit else { return }
         if state == .updating { return }
         if state != .available { state = .checking }
@@ -55,6 +61,37 @@ final class Updater: ObservableObject {
         }.resume()
     }
 
+    /// Downloaded copies: compare our version with the newest GitHub Release.
+    private func checkRelease() {
+        if state == .updating { return }
+        if state != .available { state = .checking }
+        var req = URLRequest(url: URL(string: "https://api.github.com/repos/drlahori/voltwise/releases/latest")!)
+        req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        req.timeoutInterval = 20
+        URLSession.shared.dataTask(with: req) { [weak self] data, response, _ in
+            let ok = (response as? HTTPURLResponse)?.statusCode == 200
+            let json = data.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+            let tag = (json?["tag_name"] as? String ?? "").trimmingCharacters(in: CharacterSet(charactersIn: "vV"))
+            let page = (json?["html_url"] as? String).flatMap(URL.init(string:))
+            DispatchQueue.main.async {
+                guard let self else { return }
+                guard ok, !tag.isEmpty else {
+                    if self.state == .checking { self.state = .unknown }
+                    return
+                }
+                self.releasePage = page
+                if tag.compare(self.appVersion, options: .numeric) == .orderedDescending {
+                    self.state = .available
+                    self.whatsNew = "Version \(tag)"
+                    self.notifyOnce(sha: tag, note: self.whatsNew)
+                } else {
+                    self.state = .upToDate
+                    self.whatsNew = nil
+                }
+            }
+        }.resume()
+    }
+
     /// One notification per new version, with an "Update now" button.
     private func notifyOnce(sha: String, note: String?) {
         let key = "lastUpdateNotified"
@@ -68,6 +105,11 @@ final class Updater: ObservableObject {
     /// Starts update.sh in the background. It quits Voltwise, so this app closes and
     /// the new version opens by itself when the build finishes (about a minute).
     func update() {
+        if isRelease {
+            // Open the download page; the user replaces the app with the new one.
+            NSWorkspace.shared.open(releasePage ?? URL(string: "https://github.com/drlahori/voltwise/releases/latest")!)
+            return
+        }
         guard let dir = sourceDir else { return }
         let script = (dir as NSString).appendingPathComponent("update.sh")
         guard FileManager.default.isExecutableFile(atPath: script) else {

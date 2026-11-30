@@ -62,7 +62,8 @@
 
 ### Updates without Terminal
 Voltwise checks GitHub every 15 minutes. When there's a new version, you get a notification and an
-**Update** button in the panel. One click and it rebuilds itself and reopens about a minute later.
+**Update** button in the panel. If you built it from source, one click rebuilds it and reopens it about a minute later.
+If you downloaded it, the button opens the download page for the new version.
 
 ### Private by design
 Everything stays on your Mac, in `~/Library/Application Support/Voltwise/log.json`. Voltwise needs no admin
@@ -70,7 +71,13 @@ password and installs no helper tools. The only time macOS asks for your passwor
 Low Power Mode, because that's Apple's own setting. The only thing it fetches from the internet is the
 update check on GitHub.
 
-## Install (build it on your Mac)
+## Download
+
+Get the latest **Voltwise-x.y.z.zip** from [Releases](https://github.com/drlahori/voltwise/releases/latest),
+unzip it and drag **Voltwise.app** into Applications. This build isn't notarized by Apple yet, so the first time:
+**System Settings → Privacy & Security → Open Anyway**. Downloaded copies tell you when a new version is out.
+
+## Install from source (build it on your Mac)
 
 1. Install Xcode from the App Store, or just the command line tools:
    ```bash

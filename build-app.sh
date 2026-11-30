@@ -23,9 +23,15 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN_DIR/$NAME" "$APP/Contents/MacOS/$NAME"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
-# Lets the app's Update button find this folder and know which version it is.
-/usr/libexec/PlistBuddy -c "Add :VoltwiseSourceDir string \"$(pwd)\"" "$APP/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c "Add :VoltwiseCommit string $(git rev-parse HEAD 2>/dev/null || echo)" "$APP/Contents/Info.plist"
+if [[ -n "${RELEASE_VERSION:-}" ]]; then
+  # Downloadable release (built by GitHub Actions): updates come from GitHub Releases.
+  /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $RELEASE_VERSION" "$APP/Contents/Info.plist"
+  /usr/libexec/PlistBuddy -c "Add :VoltwiseChannel string release" "$APP/Contents/Info.plist"
+else
+  # Built from source: lets the app's Update button find this folder and know which version it is.
+  /usr/libexec/PlistBuddy -c "Add :VoltwiseSourceDir string \"$(pwd)\"" "$APP/Contents/Info.plist"
+  /usr/libexec/PlistBuddy -c "Add :VoltwiseCommit string $(git rev-parse HEAD 2>/dev/null || echo)" "$APP/Contents/Info.plist"
+fi
 if [[ -f Resources/AppIcon.icns ]]; then
   cp Resources/AppIcon.icns "$APP/Contents/Resources/"
   /usr/libexec/PlistBuddy -c "Add :CFBundleIconFile string AppIcon" "$APP/Contents/Info.plist"
