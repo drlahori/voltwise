@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "Sources/Voltwise/VoltwiseApp.swift": {
-    "mtime": 1796039534.0982165,
-    "seen": 1796039534.77124,
-    "ast_hash": "09ac54310ebbafbe4421becef1bffbc7",
+    "mtime": 1796039744.441966,
+    "seen": 1796039749.094742,
+    "ast_hash": "14012c8ddc33b0d0362f46182ed4f158",
     "semantic_hash": ""
   },
   "build-app.sh": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796039534.0998144,
-    "seen": 1796039534.771245,
-    "ast_hash": "a9e766bcd34d89ec5854061fc2120b2e",
+    "mtime": 1796039748.686184,
+    "seen": 1796039749.094746,
+    "ast_hash": "d19da8ee9265353ffbdfddba4065b59f",
     "semantic_hash": ""
   },
   "README.md": {

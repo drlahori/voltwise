@@ -15,6 +15,7 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - Health tab redesigned (not yet built): summary card with big health %, colour bar (capacity now vs new), 4 tiles (cycles "of ~1000 rated", temperature Normal/Warm/Hot, voltage, charger), compact "Today: x%" note until the trend chart has 2+ days.
 - Dashboard window is now a fixed 780×560 (not resizable; green zoom button disabled).
 - App icon done: `Resources/AppIcon.icns` made from AppIcon.svg (824px artwork on 1024 canvas + soft shadow, 16–1024 px sizes); build script adds it automatically.
+- Menu bar item now looks like the Mac's own: "51%" then a drawn battery (BatteryIcon in VoltwiseApp.swift) filling to the exact %, bolt when plugged in, template image. User will hide the Mac's own battery icon (Control Centre → Battery → Show in Menu Bar off). Not yet built.
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
 ## Paused (2026-11-30)

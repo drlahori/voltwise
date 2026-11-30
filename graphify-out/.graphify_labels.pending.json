@@ -1,5 +1,6 @@
 {
   "0": "BatteryMonitor",
+  "1": "MenuBarLabel",
   "2": "BatteryCheck.swift",
   "3": "View",
   "4": "BatterySnapshot",
@@ -11,5 +12,7 @@
   "10": "build-app.sh",
   "11": ".claude/CLAUDE.md",
   "12": "Package.swift",
-  "13": "Prefs"
+  "13": "Prefs",
+  "14": "AppKit",
+  "15": "Phase"
 }
