@@ -1,23 +1,23 @@
 # Graph Report - voltwise  (2026-11-30)
 
 ## Corpus Check
-- 19 files · ~11,645 words
+- 19 files · ~11,675 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .icns 1, .plist 1)
 
 ## Summary
-- 294 nodes · 593 edges · 16 communities (13 shown, 3 thin omitted)
+- 292 nodes · 593 edges · 18 communities (14 shown, 4 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 38 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `51a2a638`
+- Built from commit: `90101454`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - BatteryMonitor
-- BatteryCheck.swift
+- DashboardView.swift
 - Updater
 - View
 - BatterySnapshot
@@ -31,14 +31,16 @@
 - Package.swift
 - Prefs
 - AppUsageMonitor
-- View
+- MenuIconStyle
+- Verdict
+- Phase
 
 ## God Nodes (most connected - your core abstractions)
 1. `BatteryMonitor` - 41 edges
 2. `BatterySnapshot` - 31 edges
 3. `CapacityTest` - 22 edges
-4. `AppUsageMonitor` - 19 edges
-5. `LogData` - 19 edges
+4. `LogData` - 19 edges
+5. `AppUsageMonitor` - 19 edges
 6. `MenuView` - 17 edges
 7. `Prefs` - 17 edges
 8. `Session` - 17 edges
@@ -46,49 +48,45 @@
 10. `QuickCheck` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `.body` --calls--> `MenuView`  [INFERRED]
+  Sources/Voltwise/VoltwiseApp.swift → Sources/Voltwise/MenuView.swift
+- `.body` --references--> `Session`  [INFERRED]
+  Sources/Voltwise/MenuView.swift → Sources/Voltwise/Models.swift
 - `.body` --references--> `BatteryMonitor`  [INFERRED]
   Sources/Voltwise/DashboardView.swift → Sources/Voltwise/BatteryMonitor.swift
 - `.body` --references--> `BatteryMonitor`  [INFERRED]
   Sources/Voltwise/VoltwiseApp.swift → Sources/Voltwise/BatteryMonitor.swift
-- `.openSessionIndex` --references--> `LogData`  [INFERRED]
-  Sources/Voltwise/BatteryMonitor.swift → Sources/Voltwise/Models.swift
 - `.currentSession` --references--> `LogData`  [INFERRED]
-  Sources/Voltwise/BatteryMonitor.swift → Sources/Voltwise/Models.swift
-- `.typicalDrainRate` --references--> `LogData`  [INFERRED]
   Sources/Voltwise/BatteryMonitor.swift → Sources/Voltwise/Models.swift
 
 ## Import Cycles
 - None detected.
 
-## Communities (16 total, 3 thin omitted)
+## Communities (18 total, 4 thin omitted)
 
 ### Community 0 - "BatteryMonitor"
-Cohesion: 0.14
-Nodes (8): BatteryMonitor, .currentSession, Estimate, .openSessionIndex, .timeOnBatteryToday, .typicalDrainRate, LogData, Notifier
+Cohesion: 0.09
+Nodes (17): BatteryMonitor, .currentSession, Estimate, .openSessionIndex, .timeOnBatteryToday, .typicalDrainRate, HealthRecord, LogData (+9 more)
 
-### Community 1 - "BatteryCheck.swift"
+### Community 1 - "DashboardView.swift"
 Cohesion: 0.12
-Nodes (13): AppKit, Charts, Combine, Foundation, IOKit.ps, ServiceManagement, MenuBarLabel, .body (+5 more)
+Nodes (17): AppKit, Charts, ServiceManagement, DashboardView, .body, HistoryTab, .body, SessionsTab (+9 more)
 
 ### Community 2 - "Updater"
 Cohesion: 0.09
 Nodes (13): .body, LowPowerMode, .lowPowerRow, .updateBanner, Updater, .canUpdate, State, available (+5 more)
 
 ### Community 3 - "View"
-Cohesion: 0.17
-Nodes (6): MenuView, .body, .levelChart, .topApps, Fmt, DashboardWindow
+Cohesion: 0.21
+Nodes (8): MenuView, .body, .levelChart, .topApps, Fmt, Kind, onBattery, pluggedIn
 
 ### Community 4 - "BatterySnapshot"
-Cohesion: 0.17
-Nodes (7): IOKit, BatteryReader, BatterySnapshot, .batteryWatts, .healthPercent, .precisePercent, .d
+Cohesion: 0.09
+Nodes (13): Combine, Foundation, IOKit, IOKit.ps, BatteryReader, BatterySnapshot, .batteryWatts, .healthPercent (+5 more)
 
 ### Community 5 - "View"
-Cohesion: 0.08
-Nodes (27): .body, BatteryReport, .modelIdentifier, CapacityTest, .averageVoltage, .percentOfRated, Phase, chargingToFull (+19 more)
-
-### Community 6 - ".image"
-Cohesion: 0.18
-Nodes (8): MenuBarRenderer, MenuIconStyle, battery, gauge, .id, percentInside, symbol, .title
+Cohesion: 0.13
+Nodes (17): BatteryCheckTab, .body, .capacityTest, BatteryReport, .modelIdentifier, CapacityTest, .averageVoltage, .percentOfRated (+9 more)
 
 ### Community 7 - "Voltwise"
 Cohesion: 0.25
@@ -103,36 +101,44 @@ Cohesion: 0.50
 Nodes (3): Start a Voltwise session, Steps, Working rules
 
 ### Community 13 - "Prefs"
-Cohesion: 0.07
-Nodes (28): SessionsTab, .body, .recentSessions, SessionRow, .body, HealthRecord, LogStore, .fileURL (+20 more)
+Cohesion: 0.15
+Nodes (11): Prefs, .chargeLimit, .fullAlert, .historyDays, Key, .limitAlert, .lowAlert, .lowThreshold (+3 more)
 
 ### Community 14 - "AppUsageMonitor"
 Cohesion: 0.19
 Nodes (4): Darwin, AppUsage, .impact, AppUsageMonitor
 
-### Community 15 - "View"
-Cohesion: 0.15
-Nodes (12): BatteryCheckTab, .capacityTest, ContentUnavailable, .body, DashboardView, .body, HealthTab, .body (+4 more)
+### Community 15 - "MenuIconStyle"
+Cohesion: 0.11
+Nodes (12): Item, MenuBarLabel, .body, MenuIconStyle, battery, gauge, .id, percentInside (+4 more)
+
+### Community 16 - "Verdict"
+Cohesion: 0.29
+Nodes (7): Verdict, .color, .explanation, good, likeNew, service, worn
+
+### Community 17 - "Phase"
+Cohesion: 0.33
+Nodes (6): Phase, chargingToFull, finished, paused, readyToUnplug, running
 
 ## Knowledge Gaps
-- **60 isolated node(s):** `Darwin`, `.impact`, `Combine`, `IOKit`, `.batteryWatts` (+55 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 112 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **60 isolated node(s):** `.topApps`, `Combine`, `ServiceManagement`, `UserNotifications`, `PackageDescription` (+55 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 111 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `BatteryMonitor` connect `BatteryMonitor` to `BatteryCheck.swift`, `Updater`, `View`, `BatterySnapshot`, `Prefs`, `View`?**
-  _High betweenness centrality (0.295) - this node is a cross-community bridge._
+- **Why does `BatteryMonitor` connect `BatteryMonitor` to `DashboardView.swift`, `Updater`, `View`, `BatterySnapshot`, `View`, `MenuIconStyle`?**
+  _High betweenness centrality (0.280) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `BatteryMonitor` (e.g. with `Notifier` and `.body`) actually correct?**
   _`BatteryMonitor` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Darwin`, `.impact`, `Combine` to the rest of the system?**
+- **What connects `.topApps`, `Combine`, `ServiceManagement` to the rest of the system?**
   _60 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `BatteryMonitor` be split into smaller, more focused modules?**
-  _Cohesion score 0.13636363636363635 - nodes in this community are weakly interconnected._
-- **Why does `BatterySnapshot` connect `BatterySnapshot` to `BatteryMonitor`, `Updater`, `View`, `View`, `View`?**
-  _High betweenness centrality (0.154) - this node is a cross-community bridge._
+  _Cohesion score 0.08549019607843138 - nodes in this community are weakly interconnected._
+- **Why does `BatterySnapshot` connect `BatterySnapshot` to `BatteryMonitor`, `Updater`, `View`, `View`, `MenuIconStyle`?**
+  _High betweenness centrality (0.150) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `BatterySnapshot` (e.g. with `.rows()` and `.body`) actually correct?**
   _`BatterySnapshot` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Should `BatteryCheck.swift` be split into smaller, more focused modules?**
-  _Cohesion score 0.11857707509881422 - nodes in this community are weakly interconnected._
+- **Should `DashboardView.swift` be split into smaller, more focused modules?**
+  _Cohesion score 0.11956521739130435 - nodes in this community are weakly interconnected._

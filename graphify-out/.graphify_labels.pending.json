@@ -1,6 +1,6 @@
 {
   "0": "BatteryMonitor",
-  "1": "BatteryCheck.swift",
+  "1": "DashboardView.swift",
   "2": "Updater",
   "3": "View",
   "4": "BatterySnapshot",
@@ -14,5 +14,7 @@
   "12": "Package.swift",
   "13": "Prefs",
   "14": "AppUsageMonitor",
-  "15": "View"
+  "15": "MenuIconStyle",
+  "16": "Verdict",
+  "17": "Phase"
 }

@@ -76,7 +76,8 @@ struct MenuView: View {
     // MARK: Stats
 
     private func statsGrid(_ s: BatterySnapshot) -> some View {
-        Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 8) {
+        // Three equal columns across the full width, each stat centred in a soft tile.
+        Grid(horizontalSpacing: 8, verticalSpacing: 8) {
             GridRow {
                 stat("Health", s.healthPercent.map { String(format: "%.0f%%", $0) } ?? s.condition ?? "–")
                 stat("Cycles", s.cycleCount.map(String.init) ?? "–")
@@ -96,10 +97,15 @@ struct MenuView: View {
     }
 
     private func stat(_ title: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
+        VStack(spacing: 2) {
             Text(title).font(.caption).foregroundStyle(.secondary)
-            Text(value).font(.callout.weight(.medium)).monospacedDigit()
+                .lineLimit(1).minimumScaleFactor(0.8)
+            Text(value).font(.callout.weight(.semibold)).monospacedDigit()
+                .lineLimit(1).minimumScaleFactor(0.8)
         }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
+        .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.06)))
     }
 
     // MARK: Update banner
