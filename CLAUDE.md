@@ -6,7 +6,7 @@ Design mockup + logo (claude.ai canvas): https://claude.ai/artifact/BvjWt3U9Pj14
 Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow bolt).
 
 ## Status (2026-11-30)
-- Full app code written (menu bar icon, drop-down panel, dashboard, session log, smart alerts). Not yet compiled — needs a Mac.
+- Full app code written (menu bar icon, drop-down panel, dashboard, session log, smart alerts).
 - Renamed from "Battery Buddy" (name taken by another Mac app) to **Voltwise** (no app found with that name; not a trademark check).
 - Battery Check added to the code (Dashboard → Battery Check tab): quick check verdict, capacity test (energy integrated while discharging, sleep/plugged-in gaps excluded), PDF report via ImageRenderer.
 - First Mac build succeeded with no errors (2026-11-30). Mac folder: ~/Desktop/voltwise.
