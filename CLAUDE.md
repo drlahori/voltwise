@@ -1,7 +1,7 @@
 # Voltwise
 
 Native macOS menu bar battery app (Swift + SwiftUI, Swift Package, macOS 13+). Public repo, MIT licence.
-Build on a Mac with `./build-app.sh`. See README.md for features and layout.
+Build on a Mac with `./build-app.sh`. To update on the Mac, the user runs ONE command: `~/Desktop/voltwise/update.sh` (quits app, git pull, build, reopen). Always give the user just that command. See README.md for features and layout.
 Design mockup + logo (claude.ai canvas): https://claude.ai/artifact/BvjWt3U9Pj144x6comh8Qr
 Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow bolt).
 

@@ -102,3 +102,7 @@ Sources/Voltwise/
 - Widgets for the desktop / Notification Center
 - iCloud sync of history between Macs
 - App icon (add `Resources/AppIcon.icns` and the build script will use it)
+
+## Updating
+
+Run `./update.sh` to quit Voltwise, pull the latest code, rebuild and reopen it in one step.
