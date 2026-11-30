@@ -11,7 +11,6 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
 ## Next
-1. User renames the GitHub repo `battery-buddy` → `voltwise` (Settings → General).
-2. Turn `Resources/AppIcon.svg` into `AppIcon.icns` (build script picks it up automatically).
-3. Add Battery Check (quick check, capacity test, PDF report) to the app code.
-4. Build on the Mac and fix compiler errors.
+1. Turn `Resources/AppIcon.svg` into `AppIcon.icns` (build script picks it up automatically).
+2. Add Battery Check (quick check, capacity test, PDF report) to the app code.
+3. Build on the Mac and fix compiler errors.
