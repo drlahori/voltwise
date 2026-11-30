@@ -8,6 +8,8 @@ final class Updater: ObservableObject {
 
     enum State: Equatable { case unknown, checking, upToDate, available, updating, failed(String) }
     @Published private(set) var state: State = .unknown
+    /// First line of the newest change's description, shown as "What's new".
+    @Published private(set) var whatsNew: String?
 
     /// Written into Info.plist by build-app.sh.
     private let sourceDir = Bundle.main.object(forInfoDictionaryKey: "VoltwiseSourceDir") as? String
@@ -18,26 +20,49 @@ final class Updater: ObservableObject {
 
     private init() {
         check()
-        timer = Timer.scheduledTimer(withTimeInterval: 6 * 3600, repeats: true) { [weak self] _ in self?.check() }
+        // Check every 15 minutes, so a new version shows up soon after it's published.
+        timer = Timer.scheduledTimer(withTimeInterval: 15 * 60, repeats: true) { [weak self] _ in self?.check() }
     }
 
     func check() {
         guard canUpdate, let built = builtCommit else { return }
         if state == .updating { return }
-        state = .checking
+        if state != .available { state = .checking }
         var req = URLRequest(url: URL(string: "https://api.github.com/repos/drlahori/voltwise/commits/main")!)
-        req.setValue("application/vnd.github.sha", forHTTPHeaderField: "Accept")   // reply is just the commit id
+        req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         req.timeoutInterval = 20
         URLSession.shared.dataTask(with: req) { [weak self] data, response, _ in
             let ok = (response as? HTTPURLResponse)?.statusCode == 200
-            let latest = data.flatMap { String(data: $0, encoding: .utf8) }?
-                .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let json = data.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+            let latest = json?["sha"] as? String ?? ""
+            let message = (json?["commit"] as? [String: Any])?["message"] as? String
+            let firstLine = message?.split(separator: "\n").first.map(String.init)
             DispatchQueue.main.async {
                 guard let self else { return }
-                if !ok || latest.isEmpty { self.state = .unknown; return }
-                self.state = latest == built ? .upToDate : .available
+                if !ok || latest.isEmpty {
+                    if self.state == .checking { self.state = .unknown }
+                    return
+                }
+                if latest == built {
+                    self.state = .upToDate
+                    self.whatsNew = nil
+                    return
+                }
+                self.state = .available
+                self.whatsNew = firstLine
+                self.notifyOnce(sha: latest, note: firstLine)
             }
         }.resume()
+    }
+
+    /// One notification per new version, with an "Update now" button.
+    private func notifyOnce(sha: String, note: String?) {
+        let key = "lastUpdateNotified"
+        guard Prefs.updateAlert, UserDefaults.standard.string(forKey: key) != sha else { return }
+        UserDefaults.standard.set(sha, forKey: key)
+        Notifier.post(id: "update", title: "A Voltwise update is ready",
+                      body: note.map { "What's new: \($0)" } ?? "Click Update now to install it.",
+                      category: Notifier.updateCategory)
     }
 
     /// Starts update.sh in the background. It quits Voltwise, so this app closes and

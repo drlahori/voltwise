@@ -1,8 +1,7 @@
 {
   "0": "BatteryMonitor",
-  "1": "Phase",
   "2": "Updater",
-  "3": "AppKit",
+  "3": "Notifier",
   "4": "BatterySnapshot",
   "5": "View",
   "6": ".image",

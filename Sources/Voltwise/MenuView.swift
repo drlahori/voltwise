@@ -131,7 +131,12 @@ struct MenuView: View {
         case .available:
             HStack {
                 Image(systemName: "arrow.down.circle.fill").foregroundStyle(Color.accentColor)
-                Text("A new version is ready").font(.system(size: 14))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("A new version is ready").font(.system(size: 14, weight: .semibold))
+                    if let note = updater.whatsNew {
+                        Text(note).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(2)
+                    }
+                }
                 Spacer()
                 Button("Update") { updater.update() }.controlSize(.small)
             }

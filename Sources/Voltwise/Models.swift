@@ -113,6 +113,7 @@ enum Prefs {
         static let colorIcon = "colorIcon"
         static let notificationsOn = "notificationsOn"
         static let lowPowerAlert = "lowPowerAlert"
+        static let updateAlert = "updateAlert"
     }
 
     static func registerDefaults() {
@@ -132,6 +133,7 @@ enum Prefs {
             Key.colorIcon: false,
             Key.notificationsOn: true,
             Key.lowPowerAlert: true,
+            Key.updateAlert: true,
         ])
     }
 
@@ -146,6 +148,7 @@ enum Prefs {
     static var sleepDrainAlert: Bool { d.bool(forKey: Key.sleepDrainAlert) }
     static var notificationsOn: Bool { d.bool(forKey: Key.notificationsOn) }
     static var lowPowerAlert: Bool { d.bool(forKey: Key.lowPowerAlert) }
+    static var updateAlert: Bool { d.bool(forKey: Key.updateAlert) }
     static var historyDays: Double { max(1, d.double(forKey: Key.historyDays)) }
 }
 

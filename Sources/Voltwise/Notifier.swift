@@ -52,13 +52,49 @@ final class Notifier {
     }
 
     /// Shows a notification, unless the user turned Voltwise notifications off in Settings.
-    static func post(id: String, title: String, body: String) {
+    static func post(id: String, title: String, body: String, category: String? = nil) {
         guard Prefs.notificationsOn else { return }
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
+        if let category { content.categoryIdentifier = category }
         content.sound = .default
         let request = UNNotificationRequest(identifier: id, content: content, trigger: nil)
         UNUserNotificationCenter.current().add(request)
+    }
+}
+
+// MARK: - Update notifications with an "Update now" button
+
+extension Notifier {
+    static let updateCategory = "update"
+    static let updateNowAction = "updateNow"
+    private static let handler = NotificationHandler()
+
+    /// Call once at launch: adds the "Update now" button and shows banners even while Voltwise is open.
+    static func setUp() {
+        let center = UNUserNotificationCenter.current()
+        let action = UNNotificationAction(identifier: updateNowAction, title: "Update now", options: [])
+        center.setNotificationCategories([
+            UNNotificationCategory(identifier: updateCategory, actions: [action], intentIdentifiers: [], options: [])
+        ])
+        center.delegate = handler
+    }
+}
+
+final class NotificationHandler: NSObject, UNUserNotificationCenterDelegate {
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .sound])
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        let isUpdate = response.notification.request.content.categoryIdentifier == Notifier.updateCategory
+        if isUpdate && (response.actionIdentifier == Notifier.updateNowAction
+                        || response.actionIdentifier == UNNotificationDefaultActionIdentifier) {
+            DispatchQueue.main.async { Updater.shared.update() }
+        }
+        completionHandler()
     }
 }

@@ -24,33 +24,33 @@
     "semantic_hash": ""
   },
   "Sources/Voltwise/DashboardView.swift": {
-    "mtime": 1796041929.2975953,
-    "seen": 1796041929.8676107,
-    "ast_hash": "c57198408bce3065703b7b902e769150",
+    "mtime": 1796042157.0119536,
+    "seen": 1796042165.6694136,
+    "ast_hash": "1845c547813a711643c5950ea52b7cc3",
     "semantic_hash": ""
   },
   "Sources/Voltwise/MenuView.swift": {
-    "mtime": 1796041874.7121248,
-    "seen": 1796041884.912909,
-    "ast_hash": "df235899a356b6b98867e90798cc9b72",
+    "mtime": 1796042157.0121808,
+    "seen": 1796042165.6694171,
+    "ast_hash": "06d1b25546fd2cda77de4947f644ca22",
     "semantic_hash": ""
   },
   "Sources/Voltwise/Models.swift": {
-    "mtime": 1796041855.092661,
-    "seen": 1796041884.9129107,
-    "ast_hash": "6928f8a01c92871b624838bb1efb623a",
+    "mtime": 1796042157.0114415,
+    "seen": 1796042165.6694188,
+    "ast_hash": "cd9afbaa09b16ed7028f710c1ed89256",
     "semantic_hash": ""
   },
   "Sources/Voltwise/Notifier.swift": {
-    "mtime": 1796041855.0928311,
-    "seen": 1796041884.9129121,
-    "ast_hash": "fa013f3c152e184dcccfe453fada3cdc",
+    "mtime": 1796042157.0112038,
+    "seen": 1796042165.66942,
+    "ast_hash": "e384d304212ee628716c7dc423ea59f1",
     "semantic_hash": ""
   },
   "Sources/Voltwise/VoltwiseApp.swift": {
-    "mtime": 1796041855.092281,
-    "seen": 1796041884.9129152,
-    "ast_hash": "16a52a206fba284c214e2c519bb1ed6d",
+    "mtime": 1796042157.011625,
+    "seen": 1796042165.6694224,
+    "ast_hash": "da6ccbe39800232ca2f7464e0f735d9b",
     "semantic_hash": ""
   },
   "build-app.sh": {
@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "Sources/Voltwise/Updater.swift": {
-    "mtime": 1796040404.6162028,
-    "seen": 1796040444.9911864,
-    "ast_hash": "92e56eee888cfdd18876ee28a43bdcad",
+    "mtime": 1796042157.0106747,
+    "seen": 1796042165.669421,
+    "ast_hash": "434b1912794865b2c028732c27cbbc6e",
     "semantic_hash": ""
   },
   "update.sh": {

@@ -298,6 +298,7 @@ struct SettingsTab: View {
     @AppStorage(Prefs.Key.colorIcon) private var colorIcon = false
     @AppStorage(Prefs.Key.notificationsOn) private var notificationsOn = true
     @AppStorage(Prefs.Key.lowPowerAlert) private var lowPowerAlert = true
+    @AppStorage(Prefs.Key.updateAlert) private var updateAlert = true
     @State private var macBlocksNotifications = false
     @ObservedObject private var updater = Updater.shared
     @AppStorage(Prefs.Key.lowAlert) private var lowAlert = true
@@ -411,6 +412,7 @@ struct SettingsTab: View {
                 Stepper("Hot above \(Int(tempThreshold))°C", value: $tempThreshold, in: 30...50, step: 1).disabled(!tempAlert)
                 Toggle("Unusual drain while asleep", isOn: $sleepDrainAlert)
                 Toggle("Low Power Mode turns on or off", isOn: $lowPowerAlert)
+                Toggle("A Voltwise update is ready", isOn: $updateAlert)
             }
             .disabled(!notificationsOn)
             Section("History") {

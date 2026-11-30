@@ -7,6 +7,7 @@ struct VoltwiseApp: App {
 
     init() {
         // Start these at launch so they have data by the time the panel opens.
+        Notifier.setUp()
         _ = AppUsageMonitor.shared
         _ = Updater.shared
         _ = LowPowerMode.shared
@@ -211,17 +212,17 @@ enum MenuBarRenderer {
 
     // Ring gauge like the Voltwise logo.
     private static func drawGauge(level: CGFloat, pluggedIn: Bool) {
-        let c = NSPoint(x: 8, y: 8), r: CGFloat = 6.3
+        let c = NSPoint(x: 8, y: 8), r: CGFloat = 6.0
         func arc(to fraction: CGFloat) -> NSBezierPath {
             let p = NSBezierPath()
             p.appendArc(withCenter: c, radius: r, startAngle: 225, endAngle: 225 - 270 * fraction, clockwise: true)
-            p.lineWidth = 2.2
+            p.lineWidth = 3.2   // thick enough to read at a glance
             p.lineCapStyle = .round
             return p
         }
-        ink.withAlphaComponent(0.3).setStroke(); arc(to: 1).stroke()
+        ink.withAlphaComponent(0.28).setStroke(); arc(to: 1).stroke()
         if level > 0 { levelColor.setStroke(); arc(to: level).stroke() }
-        if pluggedIn { drawBolt(in: NSRect(x: 5.2, y: 3.8, width: 5.6, height: 8.4), cutGap: false) }
+        if pluggedIn { drawBolt(in: NSRect(x: 5.8, y: 4.7, width: 4.4, height: 6.6), cutGap: false) }
     }
 
     private static func leafImage() -> NSImage? {
