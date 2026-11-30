@@ -9,7 +9,8 @@ Voltwise is the user's own native macOS menu bar battery app (Swift + SwiftUI, S
 
 ## Steps
 1. Attach and clone the repo: `add_repo` drlahori/voltwise with access "push", then `git clone --depth 1` it to the path add_repo gives and register it. Its CLAUDE.md holds the Status and Next sections.
-2. If the user's message names a task, start on it right away. Otherwise reply in a few lines:
+2. Make sure Graphify (the code-map tool the repo uses) is installed: if `graphify` is not on PATH, run `uv tool install graphifyy` (or `pipx install graphifyy`). After code changes, run `graphify update .` and commit `graphify-out/`.
+3. If the user's message names a task, start on it right away. Otherwise reply in a few lines:
    - **Status:** 2–4 bullets from the Status section.
    - **Next:** the top items from the Next section.
    - One short question: what to work on.
