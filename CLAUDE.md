@@ -25,6 +25,7 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - Animations (not yet compiled): dashboard TabView replaced by custom AnimatedSegments bar (AnimatedTabs.swift) — highlight capsule glides (matchedGeometryEffect, spring), pages slide in from the direction of travel + fade. Same glide for History range (24h/7d/30d, chart animates) and Battery Check sections.
 - Gauge ring thicker (line 3.2, r 6.0). Updater checks every 15 min (GitHub JSON: sha + first line of message), panel banner shows "what's new", one notification per new version with "Update now" action (NotificationHandler delegate; banners shown even while app active); toggle "A Voltwise update is ready".
 - README rewritten for GitHub with icon, panel and menu bar images in docs/images (rendered from mockup artboards PanelText + MenuBarStates). Repo description + topics: user adds on GitHub (session proxy blocks settings writes). Swap mockup images for real screenshots later.
+- Releases: .github/workflows/release.yml builds a universal app on macos-15 and publishes Voltwise-x.y.z.zip (ad-hoc signed, not notarized). Start via Actions → Release → Run workflow (version input) or a v* tag (this session can't push tags: proxy 403). Release builds (RELEASE_VERSION) set CFBundleShortVersionString + VoltwiseChannel=release; their Updater checks releases/latest and Update opens the release page. Notes text: docs/release-notes.md.
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
 ## Paused (2026-11-30)

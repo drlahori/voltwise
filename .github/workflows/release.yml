@@ -1,8 +1,15 @@
 # Builds Voltwise on a GitHub-hosted Mac and publishes it as a GitHub Release.
-# Runs when a version tag like v0.2.0 is pushed.
+# Start it from GitHub: Actions → Release → Run workflow (enter a version like 0.2.0),
+# or by pushing a version tag like v0.2.0.
 name: Release
 
 on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number, e.g. 0.2.0'
+        required: true
+        default: '0.2.0'
   push:
     tags: ['v*']
 
@@ -15,9 +22,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Work out the version
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then V="${{ github.event.inputs.version }}"; else V="${GITHUB_REF_NAME#v}"; fi
+          echo "VERSION=${V#v}" >> "$GITHUB_ENV"
+
       - name: Build (Apple silicon + Intel)
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
           RELEASE_VERSION="$VERSION" UNIVERSAL=1 ./build-app.sh
           mv build/Voltwise.zip "build/Voltwise-$VERSION.zip"
 
@@ -25,7 +36,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          gh release create "$GITHUB_REF_NAME" "build/Voltwise-$VERSION.zip" \
+          gh release create "v$VERSION" "build/Voltwise-$VERSION.zip" \
+            --target "$GITHUB_SHA" \
             --title "Voltwise $VERSION" \
             --notes-file docs/release-notes.md
