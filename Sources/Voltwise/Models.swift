@@ -109,6 +109,7 @@ enum Prefs {
         static let tempThreshold = "tempThreshold"
         static let sleepDrainAlert = "sleepDrainAlert"
         static let historyDays = "historyDays"
+        static let menuIconStyle = "menuIconStyle"
     }
 
     static func registerDefaults() {
@@ -124,6 +125,7 @@ enum Prefs {
             Key.tempThreshold: 40,
             Key.sleepDrainAlert: true,
             Key.historyDays: 30,
+            Key.menuIconStyle: "battery",
         ])
     }
 

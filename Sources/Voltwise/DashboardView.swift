@@ -248,6 +248,7 @@ struct SettingsTab: View {
     @EnvironmentObject var monitor: BatteryMonitor
     @AppStorage(Prefs.Key.showPercent) private var showPercent = true
     @AppStorage(Prefs.Key.showTime) private var showTime = false
+    @AppStorage(Prefs.Key.menuIconStyle) private var iconStyle = MenuIconStyle.battery.rawValue
     @AppStorage(Prefs.Key.lowAlert) private var lowAlert = true
     @AppStorage(Prefs.Key.lowThreshold) private var lowThreshold = 20
     @AppStorage(Prefs.Key.limitAlert) private var limitAlert = true
@@ -263,6 +264,16 @@ struct SettingsTab: View {
     var body: some View {
         Form {
             Section("Menu bar") {
+                Picker("Icon style", selection: $iconStyle) {
+                    ForEach(MenuIconStyle.allCases) { style in
+                        HStack {
+                            Image(nsImage: MenuBarRenderer.image(style: style, percent: 75, pluggedIn: false,
+                                                                 showPercent: false, timeText: nil))
+                            Text(style.title)
+                        }
+                        .tag(style.rawValue)
+                    }
+                }
                 Toggle("Show percentage", isOn: $showPercent)
                 Toggle("Show time remaining", isOn: $showTime)
                 Toggle("Launch at login", isOn: $launchAtLogin)

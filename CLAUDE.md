@@ -15,12 +15,12 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - Health tab redesigned (not yet built): summary card with big health %, colour bar (capacity now vs new), 4 tiles (cycles "of ~1000 rated", temperature Normal/Warm/Hot, voltage, charger), compact "Today: x%" note until the trend chart has 2+ days.
 - Dashboard window is now a fixed 780×560 (not resizable; green zoom button disabled).
 - App icon done: `Resources/AppIcon.icns` made from AppIcon.svg (824px artwork on 1024 canvas + soft shadow, 16–1024 px sizes); build script adds it automatically.
-- Menu bar item now looks like the Mac's own: "51%" then a drawn battery (BatteryIcon in VoltwiseApp.swift) filling to the exact %, bolt when plugged in, template image. User will hide the Mac's own battery icon (Control Centre → Battery → Show in Menu Bar off). Not yet built.
+- Menu bar item: first try (custom image inside Text) showed no battery. Now the whole item is drawn as ONE template image (MenuBarRenderer in VoltwiseApp.swift). Settings → Menu bar → Icon style: Battery (like macOS, exact fill, bolt when plugged in), Battery with % inside, Voltwise gauge, Simple symbol. User hides the Mac's own battery icon via Control Centre → Battery. Not yet built.
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
 ## Paused (2026-11-30)
 - **Doing:** checking the first real run on the Mac.
-- **Stopped at:** chart range, short-session and Health tab layout fixes pushed; user needs to `git pull` and rebuild.
+- **Stopped at:** menu bar icon redraw + icon style picker pushed; user needs to `git pull` and rebuild, then screenshot the menu bar.
 - **Next step:** user pulls, rebuilds, compares numbers with System Settings → Battery (Health 93% vs Maximum Capacity), tries Dashboard + Battery Check.
 - **Open questions:** do the numbers match macOS?
 
