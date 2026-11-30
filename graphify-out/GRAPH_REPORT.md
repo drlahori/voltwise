@@ -1,28 +1,27 @@
 # Graph Report - voltwise  (2026-11-30)
 
 ## Corpus Check
-- 15 files · ~8,750 words
+- 15 files · ~8,774 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .plist 1)
 
 ## Summary
-- 221 nodes · 455 edges · 14 communities (11 shown, 3 thin omitted)
+- 222 nodes · 455 edges · 13 communities (10 shown, 3 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `cee6229e`
+- Built from commit: `b6a0abcb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - BatteryMonitor
-- Session
-- DashboardView.swift
+- BatteryCheck.swift
 - View
 - BatterySnapshot
 - View
-- BatteryCheck.swift
+- Verdict
 - Voltwise
 - Voltwise
 - Start a Voltwise session
@@ -44,6 +43,8 @@
 10. `HealthTab` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `.body` --calls--> `BatteryCheckTab`  [INFERRED]
+  Sources/Voltwise/DashboardView.swift → Sources/Voltwise/BatteryCheck.swift
 - `.body` --references--> `BatteryMonitor`  [INFERRED]
   Sources/Voltwise/DashboardView.swift → Sources/Voltwise/BatteryMonitor.swift
 - `.body` --calls--> `SessionRow`  [INFERRED]
@@ -52,41 +53,35 @@
   Sources/Voltwise/BatteryCheck.swift → Sources/Voltwise/DashboardView.swift
 - `.currentSession` --references--> `LogData`  [INFERRED]
   Sources/Voltwise/BatteryMonitor.swift → Sources/Voltwise/Models.swift
-- `.openSessionIndex` --references--> `LogData`  [INFERRED]
-  Sources/Voltwise/BatteryMonitor.swift → Sources/Voltwise/Models.swift
 
 ## Import Cycles
 - None detected.
 
-## Communities (14 total, 3 thin omitted)
+## Communities (13 total, 3 thin omitted)
 
 ### Community 0 - "BatteryMonitor"
 Cohesion: 0.10
-Nodes (12): BatteryMonitor, .currentSession, Estimate, .openSessionIndex, .timeOnBatteryToday, .typicalDrainRate, SettingsTab, .body (+4 more)
+Nodes (10): BatteryMonitor, .currentSession, Estimate, .openSessionIndex, .timeOnBatteryToday, .typicalDrainRate, LogData, LogStore (+2 more)
 
-### Community 1 - "Session"
-Cohesion: 0.12
-Nodes (17): Phase, chargingToFull, finished, paused, readyToUnplug, running, .recentSessions, SessionRow (+9 more)
-
-### Community 2 - "DashboardView.swift"
-Cohesion: 0.22
-Nodes (10): BatteryCheckTab, .capacityTest, ContentUnavailable, .body, DashboardView, .body, HistoryTab, .body (+2 more)
+### Community 2 - "BatteryCheck.swift"
+Cohesion: 0.13
+Nodes (16): AppKit, Charts, ServiceManagement, ContentUnavailable, .body, DashboardView, .body, HistoryTab (+8 more)
 
 ### Community 3 - "View"
-Cohesion: 0.23
-Nodes (5): MenuView, .body, .levelChart, Fmt, DashboardWindow
+Cohesion: 0.15
+Nodes (10): MenuView, .body, .levelChart, Fmt, MenuBarLabel, .body, .suffix, .symbol (+2 more)
 
 ### Community 4 - "BatterySnapshot"
 Cohesion: 0.14
 Nodes (8): BatteryReader, BatterySnapshot, .batteryWatts, .healthPercent, .precisePercent, HealthTab, .body, .d
 
 ### Community 5 - "View"
-Cohesion: 0.14
-Nodes (14): .body, BatteryReport, .modelIdentifier, CapacityTest, .averageVoltage, .percentOfRated, .progress, .projectedWh (+6 more)
+Cohesion: 0.12
+Nodes (16): BatteryCheckTab, .body, .capacityTest, BatteryReport, .modelIdentifier, CapacityTest, .averageVoltage, .percentOfRated (+8 more)
 
-### Community 6 - "BatteryCheck.swift"
-Cohesion: 0.10
-Nodes (18): AppKit, Charts, ServiceManagement, Verdict, .color, .explanation, good, likeNew (+10 more)
+### Community 6 - "Verdict"
+Cohesion: 0.25
+Nodes (7): Verdict, .color, .explanation, good, likeNew, service, worn
 
 ### Community 7 - "Voltwise"
 Cohesion: 0.29
@@ -101,28 +96,28 @@ Cohesion: 0.50
 Nodes (3): Start a Voltwise session, Steps, Working rules
 
 ### Community 13 - "Prefs"
-Cohesion: 0.09
-Nodes (18): Combine, Foundation, IOKit, IOKit.ps, HealthRecord, Prefs, .chargeLimit, .fullAlert (+10 more)
+Cohesion: 0.06
+Nodes (35): Combine, Foundation, IOKit, IOKit.ps, Phase, chargingToFull, finished, paused (+27 more)
 
 ## Knowledge Gaps
-- **46 isolated node(s):** `ServiceManagement`, `.body`, `.fileURL`, `.awakeDuration`, `.duration` (+41 more)
+- **46 isolated node(s):** `ServiceManagement`, `.body`, `.body`, `.symbol`, `.fileURL` (+41 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 86 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `BatteryMonitor` connect `BatteryMonitor` to `Session`, `DashboardView.swift`, `View`, `BatterySnapshot`, `BatteryCheck.swift`, `Prefs`?**
-  _High betweenness centrality (0.275) - this node is a cross-community bridge._
+- **Why does `BatteryMonitor` connect `BatteryMonitor` to `BatteryCheck.swift`, `View`, `BatterySnapshot`, `View`, `Prefs`?**
+  _High betweenness centrality (0.279) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `BatteryMonitor` (e.g. with `Notifier` and `.body`) actually correct?**
   _`BatteryMonitor` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `ServiceManagement`, `.body`, `.fileURL` to the rest of the system?**
+- **What connects `ServiceManagement`, `.body`, `.body` to the rest of the system?**
   _46 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `BatteryMonitor` be split into smaller, more focused modules?**
-  _Cohesion score 0.10256410256410256 - nodes in this community are weakly interconnected._
-- **Why does `BatterySnapshot` connect `BatterySnapshot` to `BatteryMonitor`, `DashboardView.swift`, `View`, `View`, `Prefs`?**
-  _High betweenness centrality (0.166) - this node is a cross-community bridge._
+  _Cohesion score 0.10384615384615385 - nodes in this community are weakly interconnected._
+- **Why does `BatterySnapshot` connect `BatterySnapshot` to `BatteryMonitor`, `Prefs`, `View`, `View`?**
+  _High betweenness centrality (0.173) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `BatterySnapshot` (e.g. with `.rows()` and `.body`) actually correct?**
   _`BatterySnapshot` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Should `Session` be split into smaller, more focused modules?**
-  _Cohesion score 0.11695906432748537 - nodes in this community are weakly interconnected._
+- **Should `BatteryCheck.swift` be split into smaller, more focused modules?**
+  _Cohesion score 0.13043478260869565 - nodes in this community are weakly interconnected._

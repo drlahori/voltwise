@@ -54,7 +54,7 @@ enum DashboardWindow {
     static func show(monitor: BatteryMonitor) {
         if window == nil {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 780, height: 560),
-                             styleMask: [.titled, .closable, .miniaturizable, .resizable],
+                             styleMask: [.titled, .closable, .miniaturizable],   // fixed size
                              backing: .buffered, defer: false)
             w.title = "Voltwise"
             w.isReleasedWhenClosed = false

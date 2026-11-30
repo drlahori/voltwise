@@ -14,7 +14,7 @@ struct DashboardView: View {
             SettingsTab().tabItem { Label("Settings", systemImage: "gear") }
         }
         .padding()
-        .frame(minWidth: 680, minHeight: 480)
+        .frame(width: 780, height: 560)   // fixed size; matches the window in VoltwiseApp.swift
     }
 }
 

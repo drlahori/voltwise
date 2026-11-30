@@ -13,6 +13,7 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - First run works: menu bar panel shows %, time left, health, cycles, temp, watts, chart, recent.
 - Fixed after first run: charts now always span the full range (6 h panel, 24h/7d/30d dashboard) instead of shrinking to the data; reopening the app within 10 min continues the current session, and sessions under 1 min are dropped (was showing "On battery 0m").
 - Health tab redesigned (not yet built): summary card with big health %, colour bar (capacity now vs new), 4 tiles (cycles "of ~1000 rated", temperature Normal/Warm/Hot, voltage, charger), compact "Today: x%" note until the trend chart has 2+ days.
+- Dashboard window is now a fixed 780×560 (not resizable; green zoom button disabled).
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
 ## Paused (2026-11-30)
