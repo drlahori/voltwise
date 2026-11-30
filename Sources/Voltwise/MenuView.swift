@@ -88,7 +88,8 @@ struct MenuView: View {
             GridRow {
                 stat(powerLabel(s), s.batteryWatts.flatMap { abs($0) >= 0.05 ? String(format: "%.1f W", abs($0)) : nil } ?? "–")
                 stat("Adapter", s.adapterWatts.map { "\($0) W" } ?? "–")
-                stat("Today unplugged", Fmt.duration(monitor.timeOnBatteryToday))
+                stat("Unplugged", Fmt.duration(monitor.timeOnBatteryToday))
+                    .help("Total time on battery today")
             }
         }
     }
@@ -105,6 +106,7 @@ struct MenuView: View {
             Text(value).font(.system(size: 18, weight: .semibold)).monospacedDigit()
                 .lineLimit(1).minimumScaleFactor(0.8)
         }
+        .padding(.horizontal, 10)   // keeps text off the tile edges
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
         .background(RoundedRectangle(cornerRadius: 9).fill(Color.primary.opacity(0.06)))
