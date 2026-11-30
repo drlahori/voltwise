@@ -1,24 +1,25 @@
 # Graph Report - voltwise  (2026-11-30)
 
 ## Corpus Check
-- 19 files · ~12,657 words
+- 20 files · ~13,077 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .icns 1, .plist 1)
 
 ## Summary
-- 307 nodes · 627 edges · 16 communities (12 shown, 4 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 38 edges (avg confidence: 0.85)
+- 328 nodes · 659 edges · 17 communities (13 shown, 4 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 40 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `628363f2`
+- Built from commit: `ff56e802`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - BatteryMonitor
+- Phase
 - Updater
-- LowPowerMode
+- AppKit
 - BatterySnapshot
 - View
 - .image
@@ -31,56 +32,60 @@
 - Prefs
 - AppUsageMonitor
 - MenuIconStyle
-- BatterySnapshot
+- DashTab
 
 ## God Nodes (most connected - your core abstractions)
-1. `BatteryMonitor` - 41 edges
-2. `BatterySnapshot` - 32 edges
+1. `BatterySnapshot` - 32 edges
+2. `BatteryMonitor` - 31 edges
 3. `CapacityTest` - 22 edges
 4. `LogData` - 19 edges
 5. `Prefs` - 19 edges
 6. `AppUsageMonitor` - 19 edges
 7. `MenuView` - 18 edges
 8. `Session` - 17 edges
-9. `MenuIconStyle` - 13 edges
-10. `BatteryCheckTab` - 13 edges
+9. `DashTab` - 14 edges
+10. `QuickCheck` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `.body` --references--> `BatteryMonitor`  [INFERRED]
-  Sources/Voltwise/DashboardView.swift → Sources/Voltwise/BatteryMonitor.swift
+- `.body` --calls--> `Segment`  [INFERRED]
+  Sources/Voltwise/BatteryCheck.swift → Sources/Voltwise/AnimatedTabs.swift
+- `.body` --calls--> `AnimatedSegments`  [INFERRED]
+  Sources/Voltwise/BatteryCheck.swift → Sources/Voltwise/AnimatedTabs.swift
+- `.body` --calls--> `ContentUnavailable`  [INFERRED]
+  Sources/Voltwise/BatteryCheck.swift → Sources/Voltwise/DashboardView.swift
 - `.body` --calls--> `SessionRow`  [INFERRED]
   Sources/Voltwise/DashboardView.swift → Sources/Voltwise/MenuView.swift
 - `.body` --references--> `BatterySnapshot`  [INFERRED]
   Sources/Voltwise/DashboardView.swift → Sources/Voltwise/BatteryReader.swift
-- `.body` --calls--> `MenuView`  [INFERRED]
-  Sources/Voltwise/VoltwiseApp.swift → Sources/Voltwise/MenuView.swift
-- `.currentSession` --references--> `LogData`  [INFERRED]
-  Sources/Voltwise/BatteryMonitor.swift → Sources/Voltwise/Models.swift
 
 ## Import Cycles
 - None detected.
 
-## Communities (16 total, 4 thin omitted)
+## Communities (17 total, 4 thin omitted)
 
 ### Community 0 - "BatteryMonitor"
 Cohesion: 0.11
-Nodes (10): BatteryMonitor, .currentSession, Estimate, .openSessionIndex, .timeOnBatteryToday, .typicalDrainRate, LogData, LogStore (+2 more)
+Nodes (11): BatteryMonitor, BatteryMonitor, .currentSession, Estimate, .openSessionIndex, .timeOnBatteryToday, .typicalDrainRate, LogData (+3 more)
+
+### Community 1 - "Phase"
+Cohesion: 0.33
+Nodes (6): Phase, chargingToFull, finished, paused, readyToUnplug, running
 
 ### Community 2 - "Updater"
 Cohesion: 0.12
 Nodes (10): .updateBanner, Updater, .canUpdate, State, available, checking, failed, unknown (+2 more)
 
-### Community 3 - "LowPowerMode"
-Cohesion: 0.22
-Nodes (3): LowPowerMode, .lowPowerRow, ThemeWatcher
+### Community 3 - "AppKit"
+Cohesion: 0.12
+Nodes (8): AppKit, Combine, Foundation, IOKit, IOKit.ps, BatteryReader, .d, UserNotifications
 
 ### Community 4 - "BatterySnapshot"
-Cohesion: 0.11
-Nodes (11): BatteryReader, BatterySnapshot, .batteryWatts, .healthPercent, .precisePercent, MenuView, .body, .levelChart (+3 more)
+Cohesion: 0.17
+Nodes (8): BatterySnapshot, .batteryWatts, .healthPercent, .precisePercent, MenuView, .body, .levelChart, .topApps
 
 ### Community 5 - "View"
-Cohesion: 0.08
-Nodes (26): BatteryReport, .modelIdentifier, CapacityTest, .averageVoltage, .percentOfRated, Phase, chargingToFull, finished (+18 more)
+Cohesion: 0.10
+Nodes (23): BatteryCheckTab, .body, .capacityTest, BatteryReport, .modelIdentifier, CapacityTest, .averageVoltage, .percentOfRated (+15 more)
 
 ### Community 7 - "Voltwise"
 Cohesion: 0.25
@@ -96,39 +101,39 @@ Nodes (3): Start a Voltwise session, Steps, Working rules
 
 ### Community 13 - "Prefs"
 Cohesion: 0.08
-Nodes (26): .recentSessions, SessionRow, .body, HealthRecord, Prefs, .chargeLimit, .fullAlert, .historyDays (+18 more)
+Nodes (27): .recentSessions, SessionRow, .body, Fmt, HealthRecord, Prefs, .chargeLimit, .fullAlert (+19 more)
 
 ### Community 14 - "AppUsageMonitor"
-Cohesion: 0.19
-Nodes (4): Darwin, AppUsage, .impact, AppUsageMonitor
+Cohesion: 0.13
+Nodes (6): Darwin, AppUsage, .impact, AppUsageMonitor, LowPowerMode, .lowPowerRow
 
 ### Community 15 - "MenuIconStyle"
-Cohesion: 0.07
-Nodes (22): AppKit, Charts, Combine, Foundation, IOKit, IOKit.ps, ServiceManagement, DashboardWindow (+14 more)
+Cohesion: 0.10
+Nodes (13): DashboardWindow, MenuBarLabel, .body, MenuIconStyle, battery, gauge, .id, percentInside (+5 more)
 
-### Community 16 - "BatterySnapshot"
-Cohesion: 0.12
-Nodes (16): BatteryCheckTab, .body, .capacityTest, ContentUnavailable, .body, DashboardView, .body, HealthTab (+8 more)
+### Community 16 - "DashTab"
+Cohesion: 0.07
+Nodes (30): Charts, ServiceManagement, AnimatedSegments, .body, AnyTransition, Segment, .id, ContentUnavailable (+22 more)
 
 ## Knowledge Gaps
-- **61 isolated node(s):** `ServiceManagement`, `.updateText`, `.body`, `.topApps`, `onBattery` (+56 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 113 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **70 isolated node(s):** `.id`, `.body`, `likeNew`, `good`, `worn` (+65 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 124 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `BatteryMonitor` connect `BatteryMonitor` to `LowPowerMode`, `BatterySnapshot`, `Prefs`, `MenuIconStyle`, `BatterySnapshot`?**
-  _High betweenness centrality (0.280) - this node is a cross-community bridge._
-- **Are the 3 inferred relationships involving `BatteryMonitor` (e.g. with `Notifier` and `.body`) actually correct?**
-  _`BatteryMonitor` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `ServiceManagement`, `.updateText`, `.body` to the rest of the system?**
-  _61 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `BatteryMonitor` be split into smaller, more focused modules?**
-  _Cohesion score 0.11201079622132254 - nodes in this community are weakly interconnected._
-- **Why does `BatterySnapshot` connect `BatterySnapshot` to `BatteryMonitor`, `Updater`, `View`, `MenuIconStyle`, `BatterySnapshot`?**
-  _High betweenness centrality (0.157) - this node is a cross-community bridge._
+- **Why does `BatteryMonitor` connect `BatteryMonitor` to `AppKit`, `BatterySnapshot`, `Prefs`, `AppUsageMonitor`, `MenuIconStyle`?**
+  _High betweenness centrality (0.184) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `BatterySnapshot` (e.g. with `.rows()` and `.body`) actually correct?**
   _`BatterySnapshot` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `.id`, `.body`, `likeNew` to the rest of the system?**
+  _70 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `BatteryMonitor` be split into smaller, more focused modules?**
+  _Cohesion score 0.1064102564102564 - nodes in this community are weakly interconnected._
+- **Why does `BatterySnapshot` connect `BatterySnapshot` to `BatteryMonitor`, `Updater`, `AppKit`, `View`, `DashTab`?**
+  _High betweenness centrality (0.168) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `BatteryMonitor` (e.g. with `Notifier` and `.body`) actually correct?**
+  _`BatteryMonitor` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Updater` be split into smaller, more focused modules?**
   _Cohesion score 0.125 - nodes in this community are weakly interconnected._

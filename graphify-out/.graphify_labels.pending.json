@@ -1,7 +1,8 @@
 {
   "0": "BatteryMonitor",
+  "1": "Phase",
   "2": "Updater",
-  "3": "LowPowerMode",
+  "3": "AppKit",
   "4": "BatterySnapshot",
   "5": "View",
   "6": ".image",
@@ -14,5 +15,5 @@
   "13": "Prefs",
   "14": "AppUsageMonitor",
   "15": "MenuIconStyle",
-  "16": "BatterySnapshot"
+  "16": "DashTab"
 }

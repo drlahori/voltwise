@@ -5,17 +5,64 @@ import SwiftUI
 import UniformTypeIdentifiers
 import UserNotifications
 
+enum DashTab: Int, CaseIterable {
+    case history, sessions, health, check, settings
+
+    var title: String {
+        switch self {
+        case .history: return "History"
+        case .sessions: return "Sessions"
+        case .health: return "Health"
+        case .check: return "Battery Check"
+        case .settings: return "Settings"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .history: return "chart.xyaxis.line"
+        case .sessions: return "list.bullet"
+        case .health: return "heart"
+        case .check: return "checkmark.seal"
+        case .settings: return "gear"
+        }
+    }
+}
+
 struct DashboardView: View {
+    @State private var tab: DashTab = .history
+    @State private var forward = true   // which way the pages slide
+
     var body: some View {
-        TabView {
-            HistoryTab().tabItem { Label("History", systemImage: "chart.xyaxis.line") }
-            SessionsTab().tabItem { Label("Sessions", systemImage: "list.bullet") }
-            HealthTab().tabItem { Label("Health", systemImage: "heart") }
-            BatteryCheckTab().tabItem { Label("Battery Check", systemImage: "checkmark.seal") }
-            SettingsTab().tabItem { Label("Settings", systemImage: "gear") }
+        VStack(spacing: 16) {
+            AnimatedSegments(
+                segments: DashTab.allCases.map { Segment(value: $0, title: $0.title, icon: $0.icon) },
+                selection: Binding(get: { tab }, set: { new in
+                    forward = new.rawValue > tab.rawValue
+                    withAnimation(.spring(response: 0.4, dampingFraction: 0.86)) { tab = new }
+                })
+            )
+
+            ZStack {
+                page(tab)
+                    .id(tab)
+                    .transition(.pageSlide(forward: forward))
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .clipped()
         }
         .padding()
         .frame(width: 780, height: 560)   // fixed size; matches the window in VoltwiseApp.swift
+    }
+
+    @ViewBuilder private func page(_ tab: DashTab) -> some View {
+        switch tab {
+        case .history: HistoryTab()
+        case .sessions: SessionsTab()
+        case .health: HealthTab()
+        case .check: BatteryCheckTab()
+        case .settings: SettingsTab()
+        }
     }
 }
 
@@ -33,13 +80,10 @@ struct HistoryTab: View {
         let unplugged = sessions.filter { $0.kind == .onBattery && $0.awakeDuration > 10 * 60 }
 
         VStack(alignment: .leading, spacing: 16) {
-            Picker("Range", selection: $hours) {
-                Text("24 hours").tag(24)
-                Text("7 days").tag(24 * 7)
-                Text("30 days").tag(24 * 30)
-            }
-            .pickerStyle(.segmented)
-            .frame(maxWidth: 320)
+            AnimatedSegments(segments: [Segment(value: 24, title: "24 hours"),
+                                        Segment(value: 24 * 7, title: "7 days"),
+                                        Segment(value: 24 * 30, title: "30 days")],
+                             selection: $hours)
 
             HStack(spacing: 24) {
                 summary("Typical drain", monitor.typicalDrainRate.map { String(format: "%.1f%%/h", -$0) } ?? "–")
@@ -63,6 +107,7 @@ struct HistoryTab: View {
                         .symbolSize(14)
                 }
                 .chartForegroundStyleScale(["On battery": Color.orange, "Plugged in": Color.green])
+                .animation(.easeInOut(duration: 0.35), value: hours)
                 .chartXScale(domain: cutoff...now)   // always show the whole chosen range
                 .chartYScale(domain: 0...100)
                 .frame(minHeight: 260)

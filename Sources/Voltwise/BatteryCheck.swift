@@ -315,24 +315,32 @@ struct ReportPage: View {
 struct BatteryCheckTab: View {
     @EnvironmentObject var monitor: BatteryMonitor
     @State private var section = 0
+    @State private var forward = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Picker("Section", selection: $section) {
-                Text("Quick check").tag(0)
-                Text("Capacity test").tag(1)
-                Text("Report").tag(2)
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .frame(maxWidth: 420)
+            AnimatedSegments(segments: [Segment(value: 0, title: "Quick check"),
+                                        Segment(value: 1, title: "Capacity test"),
+                                        Segment(value: 2, title: "Report")],
+                             selection: Binding(get: { section }, set: { new in
+                                 forward = new > section
+                                 section = new
+                             }))
 
             if let check = QuickCheck(monitor.current) {
-                switch section {
-                case 0: quick(check)
-                case 1: capacityTest
-                default: report(check)
+                ZStack(alignment: .topLeading) {
+                    Group {
+                        switch section {
+                        case 0: quick(check)
+                        case 1: capacityTest
+                        default: report(check)
+                        }
+                    }
+                    .id(section)
+                    .transition(.pageSlide(forward: forward))
                 }
+                .frame(maxWidth: .infinity, alignment: .topLeading)
+                .clipped()
             } else {
                 ContentUnavailable(text: "No battery found on this Mac.")
             }

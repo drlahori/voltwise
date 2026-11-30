@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "Sources/Voltwise/DashboardView.swift": {
-    "mtime": 1796041874.7125142,
-    "seen": 1796041884.9129057,
-    "ast_hash": "db21926b05a3131aa0fd19ba942cac8b",
+    "mtime": 1796041929.2975953,
+    "seen": 1796041929.8676107,
+    "ast_hash": "c57198408bce3065703b7b902e769150",
     "semantic_hash": ""
   },
   "Sources/Voltwise/MenuView.swift": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796041884.3511612,
-    "seen": 1796041884.9129224,
-    "ast_hash": "f7c09788acf5164713cd09b8fd680634",
+    "mtime": 1796041929.3111289,
+    "seen": 1796041929.867628,
+    "ast_hash": "95f84d3edb39a86ad3d57948afb08fbb",
     "semantic_hash": ""
   },
   "README.md": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "Sources/Voltwise/BatteryCheck.swift": {
-    "mtime": 1796038962.76522,
-    "seen": 1796039295.308058,
-    "ast_hash": "7c4cd4060990700aeecf7fd12ab11f7d",
+    "mtime": 1796041929.2980297,
+    "seen": 1796041929.867604,
+    "ast_hash": "ad64f85dc6915f922e9d84ad5c87541e",
     "semantic_hash": ""
   },
   "Sources/Voltwise/AppUsage.swift": {
@@ -117,6 +117,12 @@
     "mtime": 1796040424.5848799,
     "seen": 1796040444.991269,
     "ast_hash": "424940ada65efe141f5991ab0cc4fb0a",
+    "semantic_hash": ""
+  },
+  "Sources/Voltwise/AnimatedTabs.swift": {
+    "mtime": 1796041929.2957907,
+    "seen": 1796041929.867598,
+    "ast_hash": "036b4c161daf77f3ef8ce3f47ee3e9a5",
     "semantic_hash": ""
   }
 }
