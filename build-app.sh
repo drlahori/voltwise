@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds "Battery Buddy.app" into ./build
+# Builds "Voltwise.app" into ./build
 #
 #   ./build-app.sh                          build for this Mac, ad-hoc signed (for you)
 #   UNIVERSAL=1 ./build-app.sh              Apple silicon + Intel (needs full Xcode)
@@ -8,8 +8,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-NAME="BatteryBuddy"
-APP="build/Battery Buddy.app"
+NAME="Voltwise"
+APP="build/Voltwise.app"
 
 ARCH_FLAGS=()
 if [[ "${UNIVERSAL:-0}" == "1" ]]; then ARCH_FLAGS=(--arch arm64 --arch x86_64); fi

@@ -104,7 +104,7 @@ struct MenuView: View {
         return VStack(alignment: .leading, spacing: 4) {
             Text("Last 6 hours").font(.caption).foregroundStyle(.secondary)
             if points.count < 2 {
-                Text("The chart fills in as Battery Buddy collects readings.")
+                Text("The chart fills in as Voltwise collects readings.")
                     .font(.caption).foregroundStyle(.tertiary)
                     .frame(maxWidth: .infinity, minHeight: 60, alignment: .center)
             } else {

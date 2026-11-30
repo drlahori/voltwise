@@ -50,11 +50,11 @@ struct LogData: Codable {
     var health: [HealthRecord] = []
 }
 
-/// Saves the log as JSON in ~/Library/Application Support/BatteryBuddy/log.json
+/// Saves the log as JSON in ~/Library/Application Support/Voltwise/log.json
 enum LogStore {
     static var fileURL: URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("BatteryBuddy", isDirectory: true)
+            .appendingPathComponent("Voltwise", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("log.json")
     }

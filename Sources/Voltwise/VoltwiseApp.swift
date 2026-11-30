@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 @main
-struct BatteryBuddyApp: App {
+struct VoltwiseApp: App {
     @StateObject private var monitor = BatteryMonitor()
 
     var body: some Scene {
@@ -56,7 +56,7 @@ enum DashboardWindow {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 780, height: 560),
                              styleMask: [.titled, .closable, .miniaturizable, .resizable],
                              backing: .buffered, defer: false)
-            w.title = "Battery Buddy"
+            w.title = "Voltwise"
             w.isReleasedWhenClosed = false
             w.contentView = NSHostingView(rootView: DashboardView().environmentObject(monitor))
             w.center()

@@ -1,4 +1,4 @@
-# Battery Buddy
+# Voltwise
 
 A small native macOS menu bar app that shows your battery at a glance, keeps a log of
 how you use it, and sends smart alerts to help the battery last longer.
@@ -31,7 +31,7 @@ no helper tools and no special permissions. Requires macOS 13 Ventura or later.
 - **Your typical drain rate** and "a full charge lasts you about X hours"
 - Launch at login
 
-Data is stored locally in `~/Library/Application Support/BatteryBuddy/log.json`.
+Data is stored locally in `~/Library/Application Support/Voltwise/log.json`.
 
 ## Build & run (on your Mac)
 
@@ -39,12 +39,12 @@ Data is stored locally in `~/Library/Application Support/BatteryBuddy/log.json`.
 2. In Terminal:
 
 ```bash
-cd BatteryBuddy
+cd voltwise
 ./build-app.sh
-open "build/Battery Buddy.app"
+open "build/Voltwise.app"
 ```
 
-Drag `build/Battery Buddy.app` into `/Applications` to keep it. The first time it runs, allow
+Drag `build/Voltwise.app` into `/Applications` to keep it. The first time it runs, allow
 notifications when asked. On macOS 26 (Tahoe), you may also need to allow the icon under
 **System Settings → Menu Bar**.
 
@@ -62,8 +62,8 @@ Notarized build:
 
 ```bash
 SIGN_ID="Developer ID Application: Your Name (TEAMID)" UNIVERSAL=1 ./build-app.sh
-xcrun notarytool submit build/BatteryBuddy.zip --apple-id YOU@example.com --team-id TEAMID --wait
-xcrun stapler staple "build/Battery Buddy.app"
+xcrun notarytool submit build/Voltwise.zip --apple-id YOU@example.com --team-id TEAMID --wait
+xcrun stapler staple "build/Voltwise.app"
 ```
 
 (Then re-zip the stapled app for distribution.)
@@ -76,8 +76,8 @@ Also change `CFBundleIdentifier` in `Resources/Info.plist` to your own reverse-d
 Package.swift
 Resources/Info.plist          menu-bar-only app (LSUIElement), bundle ID, version
 build-app.sh                  builds, signs and zips the .app
-Sources/BatteryBuddy/
-  BatteryBuddyApp.swift       app entry, menu bar icon, dashboard window
+Sources/Voltwise/
+  VoltwiseApp.swift       app entry, menu bar icon, dashboard window
   BatteryReader.swift         reads the battery via IOKit
   BatteryMonitor.swift        live updates, session log, smart estimates, sleep tracking
   Notifier.swift              smart alerts

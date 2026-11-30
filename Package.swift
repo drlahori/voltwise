@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "BatteryBuddy",
+    name: "Voltwise",
     platforms: [.macOS(.v13)],
     targets: [
         .executableTarget(
-            name: "BatteryBuddy",
-            path: "Sources/BatteryBuddy"
+            name: "Voltwise",
+            path: "Sources/Voltwise"
         )
     ]
 )

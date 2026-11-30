@@ -48,7 +48,7 @@ struct HistoryTab: View {
             }
 
             if points.count < 2 {
-                ContentUnavailable(text: "Not enough data yet. Keep Battery Buddy running and check back soon.")
+                ContentUnavailable(text: "Not enough data yet. Keep Voltwise running and check back soon.")
             } else {
                 Chart(points, id: \.date) { p in
                     LineMark(x: .value("Time", p.date), y: .value("Battery %", p.percent),
@@ -155,7 +155,7 @@ struct HealthTab: View {
 
             Text("Health over time").font(.headline)
             if monitor.log.health.count < 2 {
-                ContentUnavailable(text: "Battery Buddy records health once a day. The trend appears after a few days.")
+                ContentUnavailable(text: "Voltwise records health once a day. The trend appears after a few days.")
             } else {
                 Chart(monitor.log.health, id: \.date) { r in
                     LineMark(x: .value("Date", r.date), y: .value("Health %", r.healthPercent))
