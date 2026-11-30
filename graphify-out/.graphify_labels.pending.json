@@ -1,18 +1,16 @@
 {
   "0": "BatteryMonitor",
-  "1": "LogData",
+  "1": "Session",
   "2": "DashboardView.swift",
   "3": "View",
   "4": "BatterySnapshot",
   "5": "View",
-  "6": "MenuBarLabel",
+  "6": "BatteryCheck.swift",
   "7": "Voltwise",
   "8": "Voltwise",
   "9": "Start a Voltwise session",
   "10": "build-app.sh",
   "11": ".claude/CLAUDE.md",
   "12": "Package.swift",
-  "13": "Prefs",
-  "14": "AppKit",
-  "15": "Phase"
+  "13": "Prefs"
 }

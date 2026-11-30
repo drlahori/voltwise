@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "Sources/Voltwise/DashboardView.swift": {
-    "mtime": 1796039293.8820608,
-    "seen": 1796039295.308063,
-    "ast_hash": "aaad44c364ca667457f684b8a43eb358",
+    "mtime": 1796039383.704021,
+    "seen": 1796039384.3916168,
+    "ast_hash": "b8404ff54d6cf7e04fa319c48dac4818",
     "semantic_hash": ""
   },
   "Sources/Voltwise/MenuView.swift": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796039293.882545,
-    "seen": 1796039295.308074,
-    "ast_hash": "8ebe018c1e17a3c82d859b6a25e41e3f",
+    "mtime": 1796039383.7209132,
+    "seen": 1796039384.391629,
+    "ast_hash": "c1d5b83aa4a7e9ecc83c6a57a484a65e",
     "semantic_hash": ""
   },
   "README.md": {

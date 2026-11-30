@@ -12,11 +12,12 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - First Mac build succeeded with no errors (2026-11-30). Mac folder: ~/Desktop/voltwise.
 - First run works: menu bar panel shows %, time left, health, cycles, temp, watts, chart, recent.
 - Fixed after first run: charts now always span the full range (6 h panel, 24h/7d/30d dashboard) instead of shrinking to the data; reopening the app within 10 min continues the current session, and sessions under 1 min are dropped (was showing "On battery 0m").
+- Health tab redesigned (not yet built): summary card with big health %, colour bar (capacity now vs new), 4 tiles (cycles "of ~1000 rated", temperature Normal/Warm/Hot, voltage, charger), compact "Today: x%" note until the trend chart has 2+ days.
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
 ## Paused (2026-11-30)
 - **Doing:** checking the first real run on the Mac.
-- **Stopped at:** chart range + short-session fixes pushed; user needs to `git pull` and rebuild.
+- **Stopped at:** chart range, short-session and Health tab layout fixes pushed; user needs to `git pull` and rebuild.
 - **Next step:** user pulls, rebuilds, compares numbers with System Settings → Battery (Health 93% vs Maximum Capacity), tries Dashboard + Battery Check.
 - **Open questions:** do the numbers match macOS?
 

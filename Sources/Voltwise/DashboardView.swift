@@ -134,48 +134,102 @@ struct HealthTab: View {
 
     var body: some View {
         let s = monitor.current
-        VStack(alignment: .leading, spacing: 16) {
-            Grid(alignment: .leading, horizontalSpacing: 32, verticalSpacing: 10) {
-                GridRow {
-                    row("Health", s?.healthPercent.map { String(format: "%.1f%%", $0) } ?? "–")
-                    row("Condition", s?.condition ?? "–")
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                summaryCard(s)
+
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 4), spacing: 12) {
+                    tile("Charge cycles", s?.cycleCount.map(String.init) ?? "–",
+                         s?.cycleCount.map { "\($0) of ~1000 rated" })
+                    tile("Temperature", s?.temperatureC.map { String(format: "%.1f°C", $0) } ?? "–",
+                         s?.temperatureC.map { $0 < 35 ? "Normal" : $0 < 40 ? "Warm" : "Hot" })
+                    tile("Voltage", s?.voltage.map { String(format: "%.2f V", $0) } ?? "–", nil)
+                    tile("Charger", s?.adapterName ?? s?.adapterWatts.map { "\($0) W" } ?? "Not connected", nil)
                 }
-                GridRow {
-                    row("Charge cycles", s?.cycleCount.map(String.init) ?? "–")
-                    row("Temperature", s?.temperatureC.map { String(format: "%.1f°C", $0) } ?? "–")
-                }
-                GridRow {
-                    row("Capacity now", s?.maxCapacity.map { "\($0) mAh" } ?? "–")
-                    row("Capacity when new", s?.designCapacity.map { "\($0) mAh" } ?? "–")
-                }
-                GridRow {
-                    row("Voltage", s?.voltage.map { String(format: "%.2f V", $0) } ?? "–")
-                    row("Charger", s?.adapterName ?? s?.adapterWatts.map { "\($0) W" } ?? "Not connected")
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Health over time").font(.headline)
+                    if monitor.log.health.count < 2 {
+                        HStack(spacing: 8) {
+                            Image(systemName: "calendar").foregroundStyle(.secondary)
+                            Text(todayText(s)).foregroundStyle(.secondary)
+                        }
+                        .font(.callout)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(14)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(Color.primary.opacity(0.05)))
+                    } else {
+                        Chart(monitor.log.health, id: \.date) { r in
+                            LineMark(x: .value("Date", r.date), y: .value("Health %", r.healthPercent))
+                            PointMark(x: .value("Date", r.date), y: .value("Health %", r.healthPercent))
+                        }
+                        .chartYScale(domain: .automatic(includesZero: false))
+                        .frame(minHeight: 180)
+                    }
                 }
             }
-
-            Text(advice(s)).font(.callout).foregroundStyle(.secondary)
-
-            Text("Health over time").font(.headline)
-            if monitor.log.health.count < 2 {
-                ContentUnavailable(text: "Voltwise records health once a day. The trend appears after a few days.")
-            } else {
-                Chart(monitor.log.health, id: \.date) { r in
-                    LineMark(x: .value("Date", r.date), y: .value("Health %", r.healthPercent))
-                    PointMark(x: .value("Date", r.date), y: .value("Health %", r.healthPercent))
-                }
-                .chartYScale(domain: .automatic(includesZero: false))
-                .frame(minHeight: 180)
-            }
-            Spacer(minLength: 0)
+            .padding(.top, 4)
         }
     }
 
-    private func row(_ title: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(.caption).foregroundStyle(.secondary)
-            Text(value).font(.body.weight(.medium)).monospacedDigit()
+    // Big health number, condition, and a bar showing capacity now vs when new.
+    private func summaryCard(_ s: BatterySnapshot?) -> some View {
+        let health = s?.healthPercent
+        let nowText = s?.maxCapacity.map { "Now: \($0) mAh" } ?? "Now: –"
+        let newText = s?.designCapacity.map { "When new: \($0) mAh" } ?? "When new: –"
+        return HStack(alignment: .center, spacing: 24) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Health").font(.caption).foregroundStyle(.secondary)
+                Text(health.map { String(format: "%.1f%%", $0) } ?? "–")
+                    .font(.system(size: 40, weight: .semibold, design: .rounded)).monospacedDigit()
+                Text(s?.condition ?? "–")
+                    .font(.callout.weight(.medium))
+                    .foregroundStyle(color(health))
+            }
+            .frame(minWidth: 150, alignment: .leading)
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text(advice(s)).font(.callout)
+                GeometryReader { g in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Color.primary.opacity(0.1))
+                        Capsule().fill(color(health))
+                            .frame(width: g.size.width * CGFloat((health ?? 0) / 100))
+                    }
+                }
+                .frame(height: 10)
+                HStack {
+                    Text(nowText)
+                    Spacer()
+                    Text(newText)
+                }
+                .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+            }
         }
+        .padding(18)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color.primary.opacity(0.05)))
+    }
+
+    private func tile(_ title: String, _ value: String, _ note: String?) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.caption).foregroundStyle(.secondary)
+            Text(value).font(.title3.weight(.semibold)).monospacedDigit()
+                .lineLimit(1).minimumScaleFactor(0.7)
+            Text(note ?? " ").font(.caption).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 10).fill(Color.primary.opacity(0.05)))
+    }
+
+    private func color(_ health: Double?) -> Color {
+        guard let h = health else { return .secondary }
+        return h >= 90 ? .green : h >= 80 ? .yellow : .orange
+    }
+
+    private func todayText(_ s: BatterySnapshot?) -> String {
+        let today = s?.healthPercent.map { String(format: "Today: %.1f%%. ", $0) } ?? ""
+        return today + "Voltwise saves one reading a day, so the trend line appears after a few days."
     }
 
     private func advice(_ s: BatterySnapshot?) -> String {
