@@ -26,6 +26,7 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - Gauge ring thicker (line 3.2, r 6.0). Updater checks every 15 min (GitHub JSON: sha + first line of message), panel banner shows "what's new", one notification per new version with "Update now" action (NotificationHandler delegate; banners shown even while app active); toggle "A Voltwise update is ready".
 - README rewritten for GitHub with icon, panel and menu bar images in docs/images (rendered from mockup artboards PanelText + MenuBarStates). Repo description + topics: user adds on GitHub (session proxy blocks settings writes). Swap mockup images for real screenshots later.
 - Releases: .github/workflows/release.yml builds a universal app on macos-15 and publishes Voltwise-x.y.z.zip (ad-hoc signed, not notarized). Start via Actions → Release → Run workflow (version input) or a v* tag (this session can't push tags: proxy 403). Release builds (RELEASE_VERSION) set CFBundleShortVersionString + VoltwiseChannel=release; their Updater checks releases/latest and Update opens the release page. Notes text: docs/release-notes.md.
+- v0.2.0 released 2026-11-30: https://github.com/drlahori/voltwise/releases/tag/v0.2.0 (Voltwise-0.2.0.zip, universal). CI build succeeded, so all code up to here compiles.
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
 ## Paused (2026-11-30)
@@ -35,7 +36,10 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - **Open questions:** do the numbers match macOS?
 
 ## Next
-1. Test the running app on the Mac and fix any issues the user reports.
+1. User tests the new features on the Mac (animations, leaf, colours, notifications, update notification) and sends screenshots; fix issues.
+2. Swap README mockup images for real screenshots.
+3. User adds repo About description + topics on GitHub.
+4. When stable: release 1.0 (Actions → Release → Run workflow).
 
 ## graphify
 
