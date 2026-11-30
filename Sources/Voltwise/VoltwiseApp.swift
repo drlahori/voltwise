@@ -30,6 +30,8 @@ struct MenuBarLabel: View {
     @AppStorage(Prefs.Key.showPercent) private var showPercent = true
     @AppStorage(Prefs.Key.showTime) private var showTime = false
     @AppStorage(Prefs.Key.menuIconStyle) private var style = MenuIconStyle.battery.rawValue
+    @AppStorage(Prefs.Key.colorIcon) private var colorIcon = false
+    @ObservedObject private var theme = ThemeWatcher.shared
 
     var body: some View {
         let s = monitor.current
@@ -38,7 +40,25 @@ struct MenuBarLabel: View {
                                              percent: s?.percent,
                                              pluggedIn: s?.isPluggedIn ?? false,
                                              showPercent: showPercent,
-                                             timeText: time))
+                                             timeText: time,
+                                             colored: colorIcon,
+                                             dark: theme.isDark))
+    }
+}
+
+/// Tracks Light/Dark mode, so a coloured menu bar icon can draw its text white or black.
+final class ThemeWatcher: ObservableObject {
+    static let shared = ThemeWatcher()
+    @Published private(set) var isDark = ThemeWatcher.readDark()
+
+    private init() {
+        DistributedNotificationCenter.default().addObserver(
+            forName: Notification.Name("AppleInterfaceThemeChangedNotification"), object: nil, queue: .main
+        ) { [weak self] _ in self?.isDark = ThemeWatcher.readDark() }
+    }
+
+    private static func readDark() -> Bool {
+        UserDefaults.standard.string(forKey: "AppleInterfaceStyle") == "Dark"
     }
 }
 
@@ -61,16 +81,26 @@ enum MenuIconStyle: String, CaseIterable, Identifiable {
 enum MenuBarRenderer {
     static let height: CGFloat = 18
 
+    /// Colour for text and outlines. Black in plain (template) mode: macOS recolours it.
+    private static var ink = NSColor.black
+    /// Colour for the part that shows the level.
+    private static var levelColor = NSColor.black
+
+    /// `colored`: tint the level green / yellow / red. The image is then drawn in real
+    /// colours (not a template), so text uses white or black to match Light/Dark mode.
     static func image(style: MenuIconStyle, percent: Int?, pluggedIn: Bool,
-                      showPercent: Bool, timeText: String?) -> NSImage {
+                      showPercent: Bool, timeText: String?,
+                      colored: Bool = false, dark: Bool = false) -> NSImage {
         let pct = max(0, min(100, percent ?? 0))
+        ink = colored ? (dark ? NSColor.white : NSColor.black) : NSColor.black
+        levelColor = colored ? color(forLevel: pct, pluggedIn: pluggedIn) : NSColor.black
         var parts: [String] = []
         if let t = timeText { parts.append(t) }
         if showPercent, percent != nil, style != .percentInside { parts.append("\(pct)%") }
         let text = parts.joined(separator: " · ")
 
         let font = NSFont.systemFont(ofSize: NSFont.systemFontSize)   // same size as menu bar text
-        let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.black]
+        let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: ink]
         let textSize = text.isEmpty ? NSSize.zero : (text as NSString).size(withAttributes: attrs)
         let glyph = glyphSize(style, pluggedIn: pluggedIn)
         let gap: CGFloat = text.isEmpty ? 0 : 4
@@ -97,13 +127,24 @@ enum MenuBarRenderer {
         case .battery: drawBattery(level: CGFloat(pct) / 100, pluggedIn: pluggedIn)
         case .percentInside: drawPercentInside(pct, pluggedIn: pluggedIn)
         case .gauge: drawGauge(level: CGFloat(pct) / 100, pluggedIn: pluggedIn)
-        case .symbol: symbolImage(pct, pluggedIn: pluggedIn)?.draw(in: NSRect(origin: .zero, size: glyph))
+        case .symbol:
+            symbolImage(pct, pluggedIn: pluggedIn)?.draw(in: NSRect(origin: .zero, size: glyph))
+            (colored ? levelColor : ink).set()
+            NSRect(origin: .zero, size: glyph).fill(using: .sourceAtop)   // tint the symbol
         }
         NSGraphicsContext.restoreGraphicsState()
 
         image.addRepresentation(rep)
-        image.isTemplate = true
+        image.isTemplate = !colored
         return image
+    }
+
+    /// Green when healthy or charging, yellow under 50%, red at or below your low-battery alert level.
+    static func color(forLevel pct: Int, pluggedIn: Bool) -> NSColor {
+        if pluggedIn { return .systemGreen }
+        if pct <= Prefs.lowThreshold { return .systemRed }
+        if pct < 50 { return .systemYellow }
+        return .systemGreen
     }
 
     private static func glyphSize(_ style: MenuIconStyle, pluggedIn: Bool) -> NSSize {
@@ -117,7 +158,7 @@ enum MenuBarRenderer {
 
     // Battery outline + nub on the right.
     private static func drawOutline(width: CGFloat) {
-        NSColor.black.withAlphaComponent(0.45).set()
+        ink.withAlphaComponent(0.45).set()
         let body = NSBezierPath(roundedRect: NSRect(x: 0.6, y: 0.6, width: width, height: 11.8),
                                 xRadius: 3.4, yRadius: 3.4)
         body.lineWidth = 1.2
@@ -131,7 +172,7 @@ enum MenuBarRenderer {
         drawOutline(width: 23)
         let inner = NSRect(x: 2.4, y: 2.4, width: 19.4, height: 8.2)
         if level > 0 {
-            NSColor.black.setFill()
+            levelColor.setFill()
             NSBezierPath(roundedRect: NSRect(x: inner.minX, y: inner.minY,
                                              width: max(2, inner.width * level), height: inner.height),
                          xRadius: 1.8, yRadius: 1.8).fill()
@@ -146,12 +187,12 @@ enum MenuBarRenderer {
         let t = NSAffineTransform(); t.translateX(by: x, yBy: 0); t.concat()
         drawOutline(width: 26)
         let inner = NSRect(x: 2.2, y: 2.2, width: 22.8, height: 8.6)
-        NSColor.black.withAlphaComponent(0.3).setFill()
+        (levelColor == ink ? ink.withAlphaComponent(0.3) : levelColor.withAlphaComponent(0.6)).setFill()
         NSBezierPath(roundedRect: NSRect(x: inner.minX, y: inner.minY,
                                          width: inner.width * CGFloat(pct) / 100, height: inner.height),
                      xRadius: 1.8, yRadius: 1.8).fill()
         let attrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 9.5, weight: .bold),
-                                                    .foregroundColor: NSColor.black]
+                                                    .foregroundColor: ink]
         let str = "\(pct)" as NSString
         let sz = str.size(withAttributes: attrs)
         str.draw(at: NSPoint(x: 0.6 + (26 - sz.width) / 2, y: 0.6 + (11.8 - sz.height) / 2), withAttributes: attrs)
@@ -167,8 +208,8 @@ enum MenuBarRenderer {
             p.lineCapStyle = .round
             return p
         }
-        NSColor.black.withAlphaComponent(0.3).setStroke(); arc(to: 1).stroke()
-        if level > 0 { NSColor.black.setStroke(); arc(to: level).stroke() }
+        ink.withAlphaComponent(0.3).setStroke(); arc(to: 1).stroke()
+        if level > 0 { levelColor.setStroke(); arc(to: level).stroke() }
         if pluggedIn { drawBolt(in: NSRect(x: 5.2, y: 3.8, width: 5.6, height: 8.4), cutGap: false) }
     }
 
@@ -203,7 +244,7 @@ enum MenuBarRenderer {
             bolt.stroke()
             NSGraphicsContext.current?.compositingOperation = .sourceOver
         }
-        NSColor.black.setFill()
+        ink.setFill()
         bolt.fill()
     }
 }

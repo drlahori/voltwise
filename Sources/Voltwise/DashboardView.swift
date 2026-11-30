@@ -249,6 +249,7 @@ struct SettingsTab: View {
     @AppStorage(Prefs.Key.showPercent) private var showPercent = true
     @AppStorage(Prefs.Key.showTime) private var showTime = false
     @AppStorage(Prefs.Key.menuIconStyle) private var iconStyle = MenuIconStyle.battery.rawValue
+    @AppStorage(Prefs.Key.colorIcon) private var colorIcon = false
     @ObservedObject private var updater = Updater.shared
     @AppStorage(Prefs.Key.lowAlert) private var lowAlert = true
     @AppStorage(Prefs.Key.lowThreshold) private var lowThreshold = 20
@@ -286,6 +287,10 @@ struct SettingsTab: View {
                         }
                         .tag(style.rawValue)
                     }
+                }
+                Toggle(isOn: $colorIcon) {
+                    Text("Colour icon by battery level")
+                    Text("Green above 50%, yellow below, red at your low-battery level. Green while charging.")
                 }
                 Toggle("Show percentage", isOn: $showPercent)
                 Toggle("Show time remaining", isOn: $showTime)

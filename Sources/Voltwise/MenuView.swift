@@ -10,7 +10,7 @@ struct MenuView: View {
     @ObservedObject private var usage = AppUsageMonitor.shared
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             updateBanner
             if let s = monitor.current {
                 header(s)
@@ -29,9 +29,11 @@ struct MenuView: View {
                 Spacer()
                 Button("Quit") { NSApp.terminate(nil) }
             }
+            .font(.system(size: 14))
+            .controlSize(.large)
         }
-        .padding(16)
-        .frame(width: 330)
+        .padding(18)
+        .frame(width: 360)
     }
 
     // MARK: Header
@@ -39,12 +41,12 @@ struct MenuView: View {
     private func header(_ s: BatterySnapshot) -> some View {
         HStack(alignment: .center, spacing: 12) {
             Text("\(s.percent)%")
-                .font(.system(size: 38, weight: .semibold, design: .rounded))
+                .font(.system(size: 46, weight: .semibold, design: .rounded))
                 .monospacedDigit()
                 .foregroundStyle(s.percent <= Prefs.lowThreshold && !s.isPluggedIn ? Color.red : Color.primary)
             VStack(alignment: .leading, spacing: 3) {
-                Text(statusTitle(s)).font(.headline)
-                Text(statusDetail(s)).font(.callout).foregroundStyle(.secondary)
+                Text(statusTitle(s)).font(.system(size: 16, weight: .bold))
+                Text(statusDetail(s)).font(.system(size: 14)).foregroundStyle(.secondary)
             }
         }
     }
@@ -98,14 +100,14 @@ struct MenuView: View {
 
     private func stat(_ title: String, _ value: String) -> some View {
         VStack(spacing: 2) {
-            Text(title).font(.caption).foregroundStyle(.secondary)
+            Text(title).font(.system(size: 12)).foregroundStyle(.secondary)
                 .lineLimit(1).minimumScaleFactor(0.8)
-            Text(value).font(.callout.weight(.semibold)).monospacedDigit()
+            Text(value).font(.system(size: 18, weight: .semibold)).monospacedDigit()
                 .lineLimit(1).minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
-        .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.06)))
+        .padding(.vertical, 10)
+        .background(RoundedRectangle(cornerRadius: 9).fill(Color.primary.opacity(0.06)))
     }
 
     // MARK: Update banner
@@ -115,7 +117,7 @@ struct MenuView: View {
         case .available:
             HStack {
                 Image(systemName: "arrow.down.circle.fill").foregroundStyle(Color.accentColor)
-                Text("A new version is ready").font(.callout)
+                Text("A new version is ready").font(.system(size: 14))
                 Spacer()
                 Button("Update") { updater.update() }.controlSize(.small)
             }
@@ -138,8 +140,8 @@ struct MenuView: View {
 
     private var lowPowerRow: some View {
         HStack(spacing: 6) {
-            Image(systemName: "leaf.fill").foregroundStyle(lowPower.isOn ? Color.yellow : Color.secondary)
-            Text("Low Power Mode").font(.callout)
+            Image(systemName: "leaf.fill").font(.system(size: 14)).foregroundStyle(lowPower.isOn ? Color.yellow : Color.secondary)
+            Text("Low Power Mode").font(.system(size: 14))
             Spacer()
             Toggle("Low Power Mode", isOn: Binding(get: { lowPower.isOn },
                                                    set: { on in DispatchQueue.main.async { lowPower.set(on) } }))
@@ -154,18 +156,18 @@ struct MenuView: View {
 
     private var topApps: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Using the most power").font(.caption).foregroundStyle(.secondary)
+            Text("Using the most power").font(.system(size: 12)).foregroundStyle(.secondary)
             if usage.top.isEmpty {
-                Text("No app is working hard right now.").font(.caption).foregroundStyle(.tertiary)
+                Text("No app is working hard right now.").font(.system(size: 12)).foregroundStyle(.tertiary)
             } else {
                 ForEach(usage.top) { app in
                     HStack(spacing: 8) {
-                        Image(nsImage: app.icon).resizable().frame(width: 18, height: 18)
-                        Text(app.name).font(.callout).lineLimit(1)
+                        Image(nsImage: app.icon).resizable().frame(width: 22, height: 22)
+                        Text(app.name).font(.system(size: 14)).lineLimit(1)
                         Spacer()
                         let tint = app.impact == "High" ? Color.red : app.impact == "Medium" ? Color.orange : Color.green
                         Text(app.impact)
-                            .font(.caption2.weight(.semibold))
+                            .font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(tint)
                             .padding(.horizontal, 7).padding(.vertical, 2)
                             .background(Capsule().fill(tint.opacity(0.15)))
@@ -182,7 +184,7 @@ struct MenuView: View {
         let cutoff = now.addingTimeInterval(-6 * 3600)
         let points = monitor.log.samples.filter { $0.date > cutoff }
         return VStack(alignment: .leading, spacing: 4) {
-            Text("Last 6 hours").font(.caption).foregroundStyle(.secondary)
+            Text("Last 6 hours").font(.system(size: 12)).foregroundStyle(.secondary)
             if points.count < 2 {
                 Text("The chart fills in as Voltwise collects readings.")
                     .font(.caption).foregroundStyle(.tertiary)
@@ -198,12 +200,12 @@ struct MenuView: View {
                 .chartXAxis {
                     AxisMarks(values: hourMarks(from: cutoff, to: now)) { _ in
                         AxisGridLine()
-                        AxisValueLabel(format: .dateTime.hour())
+                        AxisValueLabel(format: .dateTime.hour()).font(.system(size: 12))
                     }
                 }
                 .chartYScale(domain: 0...100)
-                .chartYAxis { AxisMarks(values: [0, 50, 100]) }
-                .frame(height: 70)
+                .chartYAxis { AxisMarks(values: [0, 50, 100]) { _ in AxisGridLine(); AxisValueLabel().font(.system(size: 11)) } }
+                .frame(height: 80)
             }
         }
     }
@@ -229,7 +231,7 @@ struct MenuView: View {
         let closed = Array(monitor.log.sessions.filter { !$0.isOpen }.suffix(3).reversed())
         if !closed.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Recent").font(.caption).foregroundStyle(.secondary)
+                Text("Recent").font(.system(size: 12)).foregroundStyle(.secondary)
                 ForEach(closed) { SessionRow(session: $0, compact: true) }
             }
         }
@@ -248,14 +250,14 @@ struct SessionRow: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(session.kind == .onBattery ? "On battery \(Fmt.duration(session.duration))"
                                                 : "Charged \(Fmt.duration(session.duration))")
-                    .font(compact ? .callout : .body)
+                    .font(compact ? .system(size: 14) : .body)
                 Text(session.start.formatted(date: .abbreviated, time: .shortened))
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(compact ? .system(size: 12) : .caption).foregroundStyle(.secondary)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 0) {
                 Text("\(session.startPercent)% → \(session.endPercent)%").monospacedDigit()
-                    .font(compact ? .callout : .body)
+                    .font(compact ? .system(size: 14) : .body)
                 if !compact, let r = session.percentPerHour {
                     Text(String(format: "%+.1f%%/h", r)).font(.caption).foregroundStyle(.secondary)
                 }

@@ -1,8 +1,8 @@
 {
   "0": "BatteryMonitor",
-  "1": "DashboardView.swift",
+  "1": ".duration",
   "2": "Updater",
-  "3": "View",
+  "3": "LowPowerMode",
   "4": "BatterySnapshot",
   "5": "View",
   "6": ".image",
@@ -15,6 +15,5 @@
   "13": "Prefs",
   "14": "AppUsageMonitor",
   "15": "MenuIconStyle",
-  "16": "Verdict",
-  "17": "Phase"
+  "16": "Verdict"
 }
