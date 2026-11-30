@@ -29,11 +29,25 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - v0.2.0 released 2026-11-30: https://github.com/drlahori/voltwise/releases/tag/v0.2.0 (Voltwise-0.2.0.zip, universal). CI build succeeded, so all code up to here compiles.
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
-## Paused (2026-11-30)
-- **Doing:** checking the first real run on the Mac.
-- **Stopped at:** menu bar icon works (user confirmed). Update button, Low Power Mode switch and top-apps list pushed; user needs to run update.sh and test them.
-- **Next step:** user pulls, rebuilds, compares numbers with System Settings → Battery (Health 93% vs Maximum Capacity), tries Dashboard + Battery Check.
-- **Open questions:** do the numbers match macOS?
+## Paused (2026-11-30 13:05 UTC)
+- **Doing:** a full `/graphify` rebuild of the code map, adding the docs and README images.
+- **Done this session:**
+  - Panel: fixes, bigger text, symmetric tiles, and the Low Power switch.
+  - Top power-using apps list, and the Update button.
+  - Menu bar icon: 4 styles, colour by level, the leaf, and a thicker ring.
+  - Notifications: master switch, and update notifications with an Update now button.
+  - Animated dashboard tabs.
+  - App icon .icns, and update.sh.
+  - README with panel, menu bar and dashboard previews.
+  - Release workflow; v0.2.0 released.
+- **Stopped at:** the graphify rebuild was mid-way: 9 of 10 extraction agents done; the docs agent was still running. Temp files are in `graphify-out/` and gitignored. The committed `graph.json` is the previous build and still valid.
+- **Next step:** run `/graphify` again from the start; there is no semantic cache yet. Then commit `graphify-out/`.
+- **Open questions for user:**
+  - Test the latest build on the Mac: animations, colours, leaf, notifications, update notification.
+  - Send real screenshots to replace the README previews.
+  - Add the GitHub About description and topics (session can't change repo settings).
+- **Branch:** main (all work committed; nothing on a wip/ branch).
+- Helper scripts for the README images and the icon: `wip/scripts/`.
 
 ## Next
 1. User tests the new features on the Mac (animations, leaf, colours, notifications, update notification) and sends screenshots; fix issues.
