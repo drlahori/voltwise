@@ -17,6 +17,15 @@
 ---
 
 <p align="center">
+  <a href="docs/voltwise-intro.mp4">
+    <img src="docs/images/video-poster.png" width="640" alt="Watch the 85-second Voltwise intro video">
+  </a><br>
+  <b>▶ Watch the 85-second intro</b> · <a href="docs/voltwise-intro.srt">captions (.srt)</a>
+</p>
+
+---
+
+<p align="center">
   <img src="docs/images/panel.png" width="360" alt="The Voltwise drop-down panel">
 </p>
 

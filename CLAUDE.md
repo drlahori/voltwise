@@ -29,6 +29,8 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - v0.2.0 released 2026-11-30: https://github.com/drlahori/voltwise/releases/tag/v0.2.0 (Voltwise-0.2.0.zip, universal). CI build succeeded, so all code up to here compiles.
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
+- Intro video (2026-12-01): 85 s animated video with cursor, female voice-over (Kokoro via sherpa-onnx), music and captions: `docs/voltwise-intro.mp4` + `.srt`, linked from the README with a poster image. Built by `wip/video/` scripts (segments.py, tts.py, render.py; voice model downloads from GitHub releases). Not posted to YouTube yet. Uses mockup screens, swap for real screenshots later.
+
 ## Paused (2026-11-30 13:05 UTC)
 - **Doing:** a full `/graphify` rebuild of the code map, adding the docs and README images.
 - **Done this session:**
