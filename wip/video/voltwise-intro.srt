@@ -1,0 +1,91 @@
+1
+00:00:00,900 --> 00:00:04,179
+Click your Mac battery icon, and you get almost nothing.
+
+2
+00:00:04,179 --> 00:00:07,694
+A percentage, an energy mode switch, and a link to settings.
+
+3
+00:00:08,794 --> 00:00:09,954
+How much time is left?
+
+4
+00:00:09,954 --> 00:00:11,167
+Is the battery healthy?
+
+5
+00:00:11,167 --> 00:00:12,433
+What is its cycle count?
+
+6
+00:00:12,433 --> 00:00:16,073
+You would have to dig through System Settings and System Information.
+
+7
+00:00:16,073 --> 00:00:18,130
+And the temperature isn't shown at all.
+
+8
+00:00:19,230 --> 00:00:22,968
+Voltwise brings it all into one place, right in your menu bar.
+
+9
+00:00:24,068 --> 00:00:25,466
+Choose the icon you like.
+
+10
+00:00:25,466 --> 00:00:28,990
+Colours show how full you are, and a leaf shows Low Power Mode.
+
+11
+00:00:30,090 --> 00:00:36,122
+One click shows the real time left, your battery health, cycle count, temperature, and how many watts you're using.
+
+12
+00:00:36,122 --> 00:00:40,056
+Flip Low Power Mode right here, and see which app is draining you the most.
+
+13
+00:00:41,156 --> 00:00:43,314
+Open the dashboard for the bigger picture.
+
+14
+00:00:45,056 --> 00:00:48,470
+History charts your battery over a day, a week, or a month.
+
+15
+00:00:49,570 --> 00:00:52,305
+Sessions logs every unplug and every charge.
+
+16
+00:00:52,305 --> 00:00:56,592
+How long it lasted, how fast it drained, and how much energy it used.
+
+17
+00:00:57,692 --> 00:01:01,762
+Health shows how much capacity your battery has left, compared with new.
+
+18
+00:01:02,862 --> 00:01:07,936
+Battery Check gives a quick verdict, a capacity test, and a PDF report you can share.
+
+19
+00:01:09,036 --> 00:01:11,241
+And in Settings, you choose your alerts.
+
+20
+00:01:12,341 --> 00:01:17,037
+Voltwise warns you when the battery is low, full, or running hot.
+
+21
+00:01:17,037 --> 00:01:18,916
+It's free and open source.
+
+22
+00:01:18,916 --> 00:01:20,144
+Get it on GitHub:
+
+23
+00:01:20,144 --> 00:01:21,445
+drlahori/voltwise.
