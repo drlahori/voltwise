@@ -30,28 +30,24 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - v0.3.0 released 2026-12-06 (CI build passed): https://github.com/drlahori/voltwise/releases/tag/v0.3.0. Contains: hover on all charts (panel 6 h: title line becomes time · % · state; History + Health: line, dot and bubble with time, %, watts / mAh, cycles) via ChartHover.swift. Settings → Startup "Open Voltwise when I log in" (LaunchAtLogin.swift, on by default at first launch, re-registers after rebuilds, Open Settings button if macOS needs approval). Settings → Low Power Mode "Switch without asking for my password": one admin prompt installs /etc/sudoers.d/voltwise allowing only `pmset -a lowpowermode 0/1`; switch then uses sudo -n.
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
-## Paused (2026-11-30 13:05 UTC)
-- **Doing:** a full `/graphify` rebuild of the code map, adding the docs and README images.
+## Paused (2026-12-06)
+- **Doing:** adding the features the user asked for after testing v0.2.0 on the Mac.
 - **Done this session:**
-  - Panel: fixes, bigger text, symmetric tiles, and the Low Power switch.
-  - Top power-using apps list, and the Update button.
-  - Menu bar icon: 4 styles, colour by level, the leaf, and a thicker ring.
-  - Notifications: master switch, and update notifications with an Update now button.
-  - Animated dashboard tabs.
-  - App icon .icns, and update.sh.
-  - README with panel, menu bar and dashboard previews.
-  - Release workflow; v0.2.0 released.
-- **Stopped at:** the graphify rebuild was mid-way: 9 of 10 extraction agents done; the docs agent was still running. Temp files are in `graphify-out/` and gitignored. The committed `graph.json` is the previous build and still valid.
-- **Next step:** run `/graphify` again from the start; there is no semantic cache yet. Then commit `graphify-out/`.
+  - Hover readouts on all three charts.
+  - Open at login (on by default).
+  - Low Power Mode switch without a password each time (opt-in, one password prompt).
+  - Release notes; v0.3.0 released (CI build passed).
+- **Stopped at:** waiting for the user to run update.sh and test.
+- **Next step:** fix whatever the user reports from testing.
 - **Open questions for user:**
-  - Test the latest build on the Mac: animations, colours, leaf, notifications, update notification.
-  - Send real screenshots to replace the README previews.
-  - Add the GitHub About description and topics (session can't change repo settings).
-- **Branch:** main (all work committed; nothing on a wip/ branch).
-- Helper scripts for the README images and the icon: `wip/scripts/`.
+  - Exact text or a screenshot of the warning shown when the app starts.
+  - Do hover, login item and the password-free Low Power switch work?
+  - Real screenshots for the README; GitHub About description + topics.
+  - Old graphify rebuild still not done (graphify isn't installed in the cloud session).
+- **Branch:** main (all work pushed; claude/vigilant-allen-k7gsbx mirrors it).
 
 ## Next
-1. User tests the new features on the Mac (animations, leaf, colours, notifications, update notification) and sends screenshots; fix issues.
+1. User tests v0.3.0 on the Mac (hover, login item, Low Power without password, plus the earlier animations, leaf, colours, notifications) and sends screenshots; fix issues.
 2. Swap README mockup images for real screenshots (README has panel, menu bar states and 5 dashboard tab previews in docs/images, generated as static HTML from the current code layout with example data).
 3. User adds repo About description + topics on GitHub.
 4. When stable: release 1.0 (Actions → Release → Run workflow).
