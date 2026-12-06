@@ -7,6 +7,7 @@ struct MenuView: View {
     @EnvironmentObject var monitor: BatteryMonitor
     @ObservedObject private var updater = Updater.shared
     @ObservedObject private var lowPower = LowPowerMode.shared
+    @State private var hoverDate: Date?
     @ObservedObject private var usage = AppUsageMonitor.shared
     @AppStorage(Prefs.Key.colorIcon) private var colorIcon = false
 
@@ -203,18 +204,32 @@ struct MenuView: View {
         let cutoff = now.addingTimeInterval(-6 * 3600)
         let points = monitor.log.samples.filter { $0.date > cutoff }
         return VStack(alignment: .leading, spacing: 4) {
-            Text("Last 6 hours").font(.system(size: 12)).foregroundStyle(.secondary)
+            if let h = nearest(points, to: hoverDate, by: \.date) {
+                // Hovering: show the time and level under the mouse instead of the title.
+                Text("\(h.date.formatted(date: .omitted, time: .shortened)) · \(h.percent)% · \(h.pluggedIn ? "Plugged in" : "On battery")")
+                    .font(.system(size: 12, weight: .medium)).monospacedDigit()
+            } else {
+                Text("Last 6 hours").font(.system(size: 12)).foregroundStyle(.secondary)
+            }
             if points.count < 2 {
                 Text("The chart fills in as Voltwise collects readings.")
                     .font(.caption).foregroundStyle(.tertiary)
                     .frame(maxWidth: .infinity, minHeight: 60, alignment: .center)
             } else {
-                Chart(points, id: \.date) { p in
-                    AreaMark(x: .value("Time", p.date), y: .value("Battery", p.percent))
-                        .foregroundStyle(Color.green.opacity(0.18))
-                    LineMark(x: .value("Time", p.date), y: .value("Battery", p.percent))
-                        .foregroundStyle(Color.green)
+                Chart {
+                    ForEach(points, id: \.date) { p in
+                        AreaMark(x: .value("Time", p.date), y: .value("Battery", p.percent))
+                            .foregroundStyle(Color.green.opacity(0.18))
+                        LineMark(x: .value("Time", p.date), y: .value("Battery", p.percent))
+                            .foregroundStyle(Color.green)
+                    }
+                    if let h = nearest(points, to: hoverDate, by: \.date) {
+                        RuleMark(x: .value("Time", h.date)).foregroundStyle(Color.primary.opacity(0.35))
+                        PointMark(x: .value("Time", h.date), y: .value("Battery", h.percent))
+                            .foregroundStyle(Color.green).symbolSize(40)
+                    }
                 }
+                .chartHover($hoverDate)
                 .chartXScale(domain: cutoff...now)   // always show the full 6 hours
                 .chartXAxis {
                     AxisMarks(values: hourMarks(from: cutoff, to: now)) { _ in

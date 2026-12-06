@@ -11,6 +11,7 @@ struct VoltwiseApp: App {
         _ = AppUsageMonitor.shared
         _ = Updater.shared
         _ = LowPowerMode.shared
+        LaunchAtLogin.setUpOnLaunch()
     }
 
     var body: some Scene {

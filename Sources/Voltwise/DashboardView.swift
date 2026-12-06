@@ -71,6 +71,7 @@ struct DashboardView: View {
 struct HistoryTab: View {
     @EnvironmentObject var monitor: BatteryMonitor
     @State private var hours = 24
+    @State private var hoverDate: Date?
 
     var body: some View {
         let now = Date()
@@ -97,15 +98,32 @@ struct HistoryTab: View {
             if points.count < 2 {
                 ContentUnavailable(text: "Not enough data yet. Keep Voltwise running and check back soon.")
             } else {
-                Chart(points, id: \.date) { p in
-                    LineMark(x: .value("Time", p.date), y: .value("Battery %", p.percent),
-                             series: .value("Series", "level"))
-                        .foregroundStyle(Color.secondary.opacity(0.5))
-                        .interpolationMethod(.monotone)
-                    PointMark(x: .value("Time", p.date), y: .value("Battery %", p.percent))
-                        .foregroundStyle(by: .value("State", p.pluggedIn ? "Plugged in" : "On battery"))
-                        .symbolSize(14)
+                Chart {
+                    ForEach(points, id: \.date) { p in
+                        LineMark(x: .value("Time", p.date), y: .value("Battery %", p.percent),
+                                 series: .value("Series", "level"))
+                            .foregroundStyle(Color.secondary.opacity(0.5))
+                            .interpolationMethod(.monotone)
+                        PointMark(x: .value("Time", p.date), y: .value("Battery %", p.percent))
+                            .foregroundStyle(by: .value("State", p.pluggedIn ? "Plugged in" : "On battery"))
+                            .symbolSize(14)
+                    }
+                    if let h = nearest(points, to: hoverDate, by: \.date) {
+                        RuleMark(x: .value("Time", h.date)).foregroundStyle(Color.primary.opacity(0.3))
+                        PointMark(x: .value("Time", h.date), y: .value("Battery %", h.percent))
+                            .foregroundStyle(Color.primary).symbolSize(70)
+                            .annotation(position: h.percent > 60 ? .bottom : .top,
+                                        alignment: h.date.timeIntervalSince(cutoff) > now.timeIntervalSince(cutoff) * 0.75
+                                            ? .trailing : .leading) {
+                                HoverBubble(title: h.date.formatted(date: .abbreviated, time: .shortened),
+                                            value: "\(h.percent)%",
+                                            detail: [h.pluggedIn ? "Plugged in" : "On battery",
+                                                     h.watts.map { String(format: "%.1f W", abs($0)) }]
+                                                .compactMap { $0 }.joined(separator: " · "))
+                            }
+                    }
                 }
+                .chartHover($hoverDate)
                 .chartForegroundStyleScale(["On battery": Color.orange, "Plugged in": Color.green])
                 .animation(.easeInOut(duration: 0.35), value: hours)
                 .chartXScale(domain: cutoff...now)   // always show the whole chosen range
@@ -177,6 +195,7 @@ struct SessionsTab: View {
 
 struct HealthTab: View {
     @EnvironmentObject var monitor: BatteryMonitor
+    @State private var hoverDate: Date?
 
     var body: some View {
         let s = monitor.current
@@ -205,10 +224,27 @@ struct HealthTab: View {
                         .padding(14)
                         .background(RoundedRectangle(cornerRadius: 10).fill(Color.primary.opacity(0.05)))
                     } else {
-                        Chart(monitor.log.health, id: \.date) { r in
-                            LineMark(x: .value("Date", r.date), y: .value("Health %", r.healthPercent))
-                            PointMark(x: .value("Date", r.date), y: .value("Health %", r.healthPercent))
+                        let recs = monitor.log.health
+                        Chart {
+                            ForEach(recs, id: \.date) { r in
+                                LineMark(x: .value("Date", r.date), y: .value("Health %", r.healthPercent))
+                                PointMark(x: .value("Date", r.date), y: .value("Health %", r.healthPercent))
+                            }
+                            if let h = nearest(recs, to: hoverDate, by: \.date) {
+                                RuleMark(x: .value("Date", h.date)).foregroundStyle(Color.primary.opacity(0.3))
+                                PointMark(x: .value("Date", h.date), y: .value("Health %", h.healthPercent))
+                                    .foregroundStyle(Color.primary).symbolSize(70)
+                                    .annotation(position: .bottom,
+                                                alignment: h.date > recs[recs.count * 3 / 4].date ? .trailing : .leading) {
+                                        HoverBubble(title: h.date.formatted(date: .abbreviated, time: .omitted),
+                                                    value: String(format: "%.1f%% health", h.healthPercent),
+                                                    detail: [h.maxCapacity.map { "\($0) mAh" },
+                                                             h.cycleCount.map { "\($0) cycles" }]
+                                                        .compactMap { $0 }.joined(separator: " · "))
+                                    }
+                            }
                         }
+                        .chartHover($hoverDate)
                         .chartYScale(domain: .automatic(includesZero: false))
                         .frame(minHeight: 180)
                     }
@@ -310,7 +346,9 @@ struct SettingsTab: View {
     @AppStorage(Prefs.Key.tempThreshold) private var tempThreshold = 40.0
     @AppStorage(Prefs.Key.sleepDrainAlert) private var sleepDrainAlert = true
     @AppStorage(Prefs.Key.historyDays) private var historyDays = 30.0
-    @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
+    @State private var launchAtLogin = LaunchAtLogin.isOn || LaunchAtLogin.needsApproval
+    @State private var loginNeedsApproval = LaunchAtLogin.needsApproval
+    @ObservedObject private var lowPower = LowPowerMode.shared
     @State private var confirmClear = false
 
     private func legend(_ color: Color, _ name: String, _ meaning: String) -> some View {
@@ -367,10 +405,31 @@ struct SettingsTab: View {
                 }
                 Toggle("Show percentage", isOn: $showPercent)
                 Toggle("Show time remaining", isOn: $showTime)
-                Toggle("Launch at login", isOn: $launchAtLogin)
-                    .onChange(of: launchAtLogin) { on in
-                        if on { try? SMAppService.mainApp.register() } else { try? SMAppService.mainApp.unregister() }
+            }
+            Section("Startup") {
+                Toggle(isOn: $launchAtLogin) {
+                    Text("Open Voltwise when I log in")
+                    Text("Voltwise starts by itself after you restart your Mac.")
+                }
+                .onChange(of: launchAtLogin) { on in
+                    LaunchAtLogin.remember(on)
+                    loginNeedsApproval = LaunchAtLogin.needsApproval
+                }
+                if loginNeedsApproval {
+                    HStack {
+                        Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.yellow)
+                        Text("macOS needs you to allow Voltwise in Login Items.").foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Open Settings") { LaunchAtLogin.openSettings() }
                     }
+                }
+            }
+            Section("Low Power Mode") {
+                Toggle(isOn: Binding(get: { lowPower.noPasswordSetUp },
+                                     set: { on in if on { lowPower.allowWithoutPassword() } else { lowPower.removeNoPasswordRule() } })) {
+                    Text("Switch without asking for my password")
+                    Text("macOS asks for your password one last time. After that Voltwise may only turn Low Power Mode on or off, nothing else.")
+                }
             }
             Section("Updates") {
                 HStack {
