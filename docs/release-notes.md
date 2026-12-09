@@ -1,5 +1,10 @@
 A native macOS menu bar app that shows your Mac's battery at a glance. Requires macOS 13 Ventura or later; runs on Apple silicon and Intel Macs.
 
+### New in 0.3.1
+- **No more security warning when installing:** install with one line in Terminal (see Install below) and Voltwise opens straight away
+- **Update button installs the new version by itself** (no download page, no warning)
+- **Health now matches System Settings** (uses Apple's own Maximum Capacity figure)
+
 ### New in 0.3.0
 - **Hover on any chart** to see the time and battery % at that moment (panel, History and Health charts)
 - **Opens by itself when you log in** (Settings → Startup; on by default)
@@ -24,4 +29,4 @@ curl -fsSL https://raw.githubusercontent.com/drlahori/voltwise/main/install.sh |
    - Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to Voltwise, then confirm (enter your Mac password if asked). This only tells macOS you trust the app; Voltwise only reads battery information that is already on your Mac and sends nothing anywhere.
 4. Allow notifications when asked. To show only Voltwise's battery icon, turn off **System Settings → Control Centre → Battery → Show in Menu Bar**.
 
-When a newer version comes out, Voltwise tells you and its **Update** button opens this page.
+When a newer version comes out, Voltwise tells you and its **Update** button installs it for you.

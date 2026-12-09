@@ -104,7 +104,7 @@ Great for checking a new or second-hand Mac.
 ### Updates without Terminal
 Voltwise checks GitHub every 15 minutes. When there's a new version, you get a notification and an
 **Update** button in the panel. If you built it from source, one click rebuilds it and reopens it about a minute later.
-If you downloaded it, the button opens the download page for the new version.
+If you downloaded it, the button downloads and installs the new version for you.
 
 ### Private by design
 Everything stays on your Mac, in `~/Library/Application Support/Voltwise/log.json`. Voltwise needs no admin

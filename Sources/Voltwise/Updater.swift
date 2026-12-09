@@ -106,8 +106,17 @@ final class Updater: ObservableObject {
     /// the new version opens by itself when the build finishes (about a minute).
     func update() {
         if isRelease {
-            // Open the download page; the user replaces the app with the new one.
-            NSWorkspace.shared.open(releasePage ?? URL(string: "https://github.com/drlahori/voltwise/releases/latest")!)
+            // Download and install with install.sh (curl downloads aren't quarantined,
+            // so macOS doesn't block the new copy). It quits and reopens Voltwise.
+            let p = Process()
+            p.executableURL = URL(fileURLWithPath: "/bin/bash")
+            p.arguments = ["-c", "nohup bash -c 'curl -fsSL https://raw.githubusercontent.com/drlahori/voltwise/main/install.sh | bash' > /tmp/voltwise-update.log 2>&1 &"]
+            do {
+                try p.run()
+                state = .updating
+            } catch {
+                NSWorkspace.shared.open(releasePage ?? URL(string: "https://github.com/drlahori/voltwise/releases/latest")!)
+            }
             return
         }
         guard let dir = sourceDir else { return }
