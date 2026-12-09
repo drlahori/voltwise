@@ -114,9 +114,17 @@ update check on GitHub.
 
 ## Download
 
-Get the latest **Voltwise-x.y.z.zip** from [Releases](https://github.com/drlahori/voltwise/releases/latest),
-unzip it and drag **Voltwise.app** into Applications. This build isn't notarized by Apple yet, so the first time:
-**System Settings → Privacy & Security → Open Anyway**. Downloaded copies tell you when a new version is out.
+**Easiest — one line in Terminal** (opens straight away, no security warning):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/drlahori/voltwise/main/install.sh | bash
+```
+
+It downloads the newest release into Applications and opens it. Run it again any time to update.
+
+**Or download the zip** from [Releases](https://github.com/drlahori/voltwise/releases/latest), unzip it and drag
+**Voltwise.app** into Applications. This build isn't notarized by Apple yet, so the first time macOS blocks it:
+open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to Voltwise and confirm.
 
 ## Install from source (build it on your Mac)
 

@@ -12,6 +12,12 @@ A native macOS menu bar app that shows your Mac's battery at a glance. Requires 
 - Notifications for low battery, unplug reminder, full charge, overheating, drain while asleep, Low Power Mode and new versions (each can be turned off)
 
 ### Install
+**Easiest:** open Terminal and paste this line. It installs Voltwise in Applications and opens it, with no security warning:
+```
+curl -fsSL https://raw.githubusercontent.com/drlahori/voltwise/main/install.sh | bash
+```
+
+**Or by hand:**
 1. Download **Voltwise-x.y.z.zip** below and double-click it to unzip.
 2. Drag **Voltwise.app** into your **Applications** folder.
 3. Open it. This build isn't notarized by Apple yet, so the first time macOS will say it can't check it:
