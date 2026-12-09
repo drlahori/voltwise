@@ -20,6 +20,7 @@ struct BatterySnapshot: Equatable {
     var adapterName: String?
     var designCapacity: Int?      // mAh when new
     var maxCapacity: Int?         // mAh it can hold today
+    var appleHealth: Int?         // Apple's own "Maximum Capacity" % (Apple silicon)
     var currentCapacity: Int?     // mAh in it right now
 
     /// Power flowing into (+) or out of (-) the battery, in watts.
@@ -29,7 +30,9 @@ struct BatterySnapshot: Equatable {
     }
 
     /// Full-charge capacity compared to when the battery was new.
+    /// Uses Apple's own figure when available, so it matches System Settings.
     var healthPercent: Double? {
+        if let a = appleHealth, a > 0 { return Double(min(100, a)) }
         guard let d = designCapacity, d > 0, let m = maxCapacity, m > 0 else { return nil }
         return min(100, Double(m) / Double(d) * 100)
     }
@@ -95,6 +98,8 @@ enum BatteryReader {
         s.maxCapacity = int(d["AppleRawMaxCapacity"])
             ?? int(d["NominalChargeCapacity"])
             ?? int(d["MaxCapacity"]).flatMap { $0 > 100 ? $0 : nil }
+        // The same "Maximum Capacity" % that System Settings shows (Apple silicon only).
+        s.appleHealth = int(d["MaxCapacity"]).flatMap { $0 <= 100 ? $0 : nil }
         s.currentCapacity = int(d["AppleRawCurrentCapacity"])
             ?? int(d["CurrentCapacity"]).flatMap { $0 > 100 ? $0 : nil }
         if s.isPluggedIn, let adapter = d["AdapterDetails"] as? [String: Any] {

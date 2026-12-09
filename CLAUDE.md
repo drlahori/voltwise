@@ -31,6 +31,7 @@ Logo source: `Resources/AppIcon.svg` (blue rounded square, charge gauge, yellow 
 - Mockup canvas: menu bar panel, dashboard (4 tabs), alerts, Battery Check screen, logo.
 
 - Gatekeeper block ("Apple could not verify Voltwise", needs Privacy & Security → Open Anyway) explained 2026-12-09: release zip isn't notarized. Added install.sh: one-line Terminal install (curl, no quarantine → no warning), README + release notes updated. Only real fix: Developer ID + notarization ($99/yr Apple Developer Program), then sign+notarize in release.yml.
+- Health % now uses Apple's own MaxCapacity % (Apple silicon) so it matches System Settings (was raw mAh ÷ design: 87% vs Apple 92%). Not yet built.
 
 ## Paused (2026-12-06)
 - **Doing:** adding the features the user asked for after testing v0.2.0 on the Mac.
